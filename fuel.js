@@ -140,7 +140,7 @@ TOWNS.push(
 
   // Built-in pump prices (KSh per litre, per kWh for electric), used until the
   // backend answers and for any fuel type it has no price for.
-  var DEFAULT_PRICES = { Petrol: 177, Diesel: 167, Hybrid: 177, Electric: 28 };
+  var DEFAULT_PRICES = { Petrol: 226, Diesel: 227, Hybrid: 226, Electric: 28 };
 
   // Real-world km per litre for a typical petrol car in each engine band.
   var PETROL_KM_PER_L = [
@@ -267,26 +267,21 @@ TOWNS.push(
   var tweens = {};
   function rollTo(el, to, fmt, ms) {
     var id = el.id;
-    var from = tweens[id] ? tweens[id].value : 0;
-    if (tweens[id] && tweens[id].raf) cancelAnimationFrame(tweens[id].raf);
-    var state = tweens[id] = { value: from, raf: 0 };
-    if (reduceMotion || from === to) { state.value = to; el.textContent = fmt(to); return; }
+    var prev = tweens[id];
+    var from = prev ? prev.value : 0;
+    if (prev) { cancelAnimationFrame(prev.raf); clearTimeout(prev.timer); }
+    var state = tweens[id] = { value: from, raf: 0, timer: 0 };
+    function land() { cancelAnimationFrame(state.raf); state.value = to; el.textContent = fmt(to); }
+    if (reduceMotion || from === to) { land(); return; }
     var start = performance.now(), dur = ms || 900;
-    (function step(now) {
-      var t = Math.min(1, (now - start) / dur);
+    (function step() {
+      var t = Math.min(1, (performance.now() - start) / dur);
       state.value = from + (to - from) * easeOut(t);
       el.textContent = fmt(state.value);
       if (t < 1) state.raf = requestAnimationFrame(step);
-    })(start);
-  }
-
-  var pump = $("fuelPump");
-  var pumpTimer = 0;
-  function flow() {
-    if (reduceMotion) return;
-    pump.classList.add("is-pumping");
-    clearTimeout(pumpTimer);
-    pumpTimer = setTimeout(function () { pump.classList.remove("is-pumping"); }, 1000);
+    })();
+    // Browsers pause animation frames in background tabs; always land on the answer.
+    state.timer = setTimeout(land, dur + 100);
   }
 
   // Gauge: -90deg is E, +90deg is F.
@@ -320,7 +315,6 @@ TOWNS.push(
     return Math.max(min, Math.min(max, v));
   }
 
-  var lastShown = null;
   function render() {
     var fuel = picked("fuel");
     var electric = fuel === "Electric";
@@ -339,10 +333,9 @@ TOWNS.push(
 
     var a = state.from, b = state.to;
     var ready = a && b && a !== b;
-    form.classList.toggle("is-empty", !ready);
     $("fuelResult").classList.toggle("is-empty", !ready);
     if (!ready) {
-      $("fuelHeadline").textContent = !a || !b ? "Pick where you're going" : "Pick two different places";
+      $("ansSub").textContent = !a || !b ? "Pick where you're going" : "Pick two different places";
       return;
     }
 
@@ -351,20 +344,13 @@ TOWNS.push(
     var oneWay = byRoad ? state.road.km : straightKm(a, b) * ROAD_FACTOR;
     var km = oneWay * (trip === "return" ? 2 : 1) + extra;
     var r = estimate(km, cc, fuel, price, style);
-    var unit = electric ? "kWh" : "L";
+    var unit = electric ? "kWh" : "litres";
 
-    // Pump display
-    rollTo($("pumpTotal"), r.mid, ksh);
-    rollTo($("pumpUnits"), r.units, oneDp);
-    $("pumpUnitLabel").textContent = electric ? "kWh" : "Litres";
-    $("pumpPrice").textContent = twoDp(price);
-    $("pumpPriceLabel").textContent = electric ? "KSh / kWh" : "KSh / litre";
-    $("fuelHeadline").textContent = "KSh " + ksh(r.low) + " to " + ksh(r.high);
-    $("fuelPer").hidden = people < 2;
-    $("fuelPer").textContent = "About KSh " + ksh(roundTo(r.low / people, 50)) + " to " + ksh(roundTo(r.high / people, 50)) + " each, split " + people + " ways";
+    // The range counts up from where it was.
+    rollTo($("ansLow"), r.low, ksh);
+    rollTo($("ansHigh"), r.high, ksh);
+    $("ansSub").textContent = a.name + " to " + b.name + (trip === "return" ? " and back" : "") + ", best guess KSh " + ksh(roundTo(r.mid, 50));
 
-    // Trip rows
-    $("rowRoute").textContent = a.name + " to " + b.name + (trip === "return" ? " and back" : "");
     $("rowKm").textContent = Math.round(km).toLocaleString("en-KE") + " km";
     $("rowKmNote").textContent = byRoad ? "by road" : "approximate";
     $("rowTime").hidden = !(byRoad && state.road.minutes);
@@ -372,23 +358,23 @@ TOWNS.push(
       var mins = state.road.minutes, h = Math.floor(mins / 60), m = mins % 60;
       $("rowTimeVal").textContent = (h ? h + " h " : "") + (m ? m + " min" : "") + " each way";
     }
+    $("rowUnitsKey").textContent = electric ? "Charge" : "Fuel";
+    $("rowUnits").textContent = oneDp(r.units) + " " + unit + " at KSh " + twoDp(price);
     $("rowEff").textContent = oneDp(r.efficiency) + (electric ? " km per kWh" : " km per litre");
+    $("rowPerRow").hidden = people < 2;
+    $("rowPer").textContent = "KSh " + ksh(roundTo(r.low / people, 50)) + " to " + ksh(roundTo(r.high / people, 50)) + ", split " + people + " ways";
 
     // Gauge: what's left in a full tank (or battery) at the end of the trip.
     var tank = electric ? BATTERY_KWH : band(TANK_L, cc);
     var tanks = r.units / tank;
     setGauge(1 - tanks);
-    $("gaugeLabel").textContent = electric ? "Battery" : "Fuel";
     if (tanks <= 1) {
       $("gaugeCaption").textContent = "Start full and you finish with about " + Math.round((1 - tanks) * 100) + "% left";
     } else {
       var stops = Math.ceil(tanks) - 1;
       $("gaugeCaption").textContent = "About " + oneDp(tanks) + (electric ? " full charges: plan " : " tanks: plan ") + stops + (electric ? (stops === 1 ? " charging stop" : " charging stops") : (stops === 1 ? " stop to refuel" : " stops to refuel"));
     }
-    $("gaugeTank").textContent = "Typical " + (electric ? "battery " : "tank ") + tank + " " + unit;
-
-    var sig = [a.name, b.name, trip, extra, fuel, cc, style, price, byRoad].join("|");
-    if (sig !== lastShown) { flow(); lastShown = sig; }
+    $("gaugeTank").textContent = "Typical " + (electric ? "battery " : "tank ") + tank + " " + (electric ? "kWh" : "L");
 
     // Ask the backend for the road distance once per pair.
     if (!byRoad) {
@@ -521,9 +507,45 @@ TOWNS.push(
       var trip = form.querySelector('input[name="trip"][value="' + (parts[2] || "oneway") + '"]');
       if (trip) trip.checked = true;
       loadPrice();
-      $("estimator").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      $("calculator").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
   });
+
+  // ─── Hero art: the pump counts up while the gauge fills, then starts again ─
+
+  function heroArt() {
+    var needleEl = $("artNeedle"), arcEl = $("artArc"), kshEl = $("artKsh"), litresEl = $("artLitres");
+    if (!needleEl) return;
+    var LITRES = 45, PRICE = DEFAULT_PRICES.Petrol;
+    function draw(f) {
+      needleEl.setAttribute("transform", "rotate(" + (-90 + 180 * f) + " 430 300)");
+      arcEl.setAttribute("stroke-dashoffset", 100 - 100 * f);
+      kshEl.textContent = ksh(f * LITRES * PRICE);
+      litresEl.textContent = oneDp(f * LITRES);
+    }
+    if (reduceMotion) { draw(0.75); return; }
+    // fill for 4.2s, hold full for 1.6s, drop back over 0.8s
+    var FILL = 4200, HOLD = 1600, BACK = 800, CYCLE = FILL + HOLD + BACK, t0 = performance.now();
+    var art = $("fuelArt"), raf = 0;
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function frame() {
+      var t = (performance.now() - t0) % CYCLE, f;
+      if (t < FILL) f = ease(t / FILL);
+      else if (t < FILL + HOLD) f = 1;
+      else f = 1 - ease((t - FILL - HOLD) / BACK);
+      draw(f);
+      art.classList.toggle("is-filling", t < FILL);
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    // Only run while the art is on screen.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        cancelAnimationFrame(raf);
+        if (entries[0].isIntersecting) raf = requestAnimationFrame(frame);
+      }).observe(art);
+    }
+  }
 
   // ─── Start ────────────────────────────────────────────────────────────────
 
@@ -547,6 +569,7 @@ TOWNS.push(
     }, 800);
   }
   loadPrice();
+  heroArt();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries, obs) {
       if (entries[0].isIntersecting) { obs.disconnect(); start(); }

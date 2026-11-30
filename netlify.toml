@@ -125,23 +125,33 @@
   status = 200
 
 [[redirects]]
-  from = "/fuel"
-  to = "/fuel.html"
+  from = "/fuel-calculator"
+  to = "/fuel-calculator.html"
   status = 200
+
+[[redirects]]
+  from = "/fuel-calculator/"
+  to = "/fuel-calculator.html"
+  status = 200
+
+[[redirects]]
+  from = "/fuel"
+  to = "/fuel-calculator"
+  status = 301
 
 [[redirects]]
   from = "/fuel/"
-  to = "/fuel.html"
-  status = 200
+  to = "/fuel-calculator"
+  status = 301
 
 [[redirects]]
   from = "/drives"
-  to = "/fuel"
+  to = "/fuel-calculator"
   status = 301
 
 [[redirects]]
   from = "/drives/"
-  to = "/fuel"
+  to = "/fuel-calculator"
   status = 301
 
 [[redirects]]

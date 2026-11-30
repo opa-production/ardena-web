@@ -46,8 +46,8 @@
     { "source": "/status/", "destination": "/status.html" },
     { "source": "/affiliate", "destination": "/affiliate.html" },
     { "source": "/affiliate/", "destination": "/affiliate.html" },
-    { "source": "/fuel", "destination": "/fuel.html" },
-    { "source": "/fuel/", "destination": "/fuel.html" },
+    { "source": "/fuel-calculator", "destination": "/fuel-calculator.html" },
+    { "source": "/fuel-calculator/", "destination": "/fuel-calculator.html" },
     { "source": "/newsroom", "destination": "/newsroom.html" },
     { "source": "/newsroom/", "destination": "/newsroom.html" },
     { "source": "/newsroom/write", "destination": "/newsroom-write.html" },
@@ -60,9 +60,12 @@
   "redirects": [
     { "source": "/fleet", "destination": "https://booking.ardena.co.ke", "permanent": true },
     { "source": "/fleet/", "destination": "https://booking.ardena.co.ke", "permanent": true },
-    { "source": "/drives", "destination": "/fuel", "permanent": true },
-    { "source": "/drives/", "destination": "/fuel", "permanent": true },
-    { "source": "/drives.html", "destination": "/fuel", "permanent": true }
+    { "source": "/fuel", "destination": "/fuel-calculator", "permanent": true },
+    { "source": "/fuel/", "destination": "/fuel-calculator", "permanent": true },
+    { "source": "/fuel.html", "destination": "/fuel-calculator", "permanent": true },
+    { "source": "/drives", "destination": "/fuel-calculator", "permanent": true },
+    { "source": "/drives/", "destination": "/fuel-calculator", "permanent": true },
+    { "source": "/drives.html", "destination": "/fuel-calculator", "permanent": true }
   ],
   "headers": [
     {
