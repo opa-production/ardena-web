@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Work out what a road trip in Kenya will cost in fuel. Pick your route and car; ardena uses the road distance and this month's EPRA pump prices.">
+    <meta name="keywords" content="fuel cost calculator Kenya, fuel estimate, road trip cost Kenya, EPRA fuel prices, petrol cost Nairobi Mombasa, car rental fuel">
+    <meta name="author" content="ardena">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f5f5f7">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ardena.co.ke/fuel">
+    <meta property="og:title" content="Fuel estimate: what will your trip cost? | ardena">
+    <meta property="og:description" content="Pick your route and car. We use the road distance and this month's EPRA pump prices.">
+    <meta property="og:image" content="https://ardena.co.ke/assets/ardena.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://ardena.co.ke/fuel">
+    <meta property="twitter:title" content="Fuel estimate: what will your trip cost? | ardena">
+    <meta property="twitter:description" content="Pick your route and car. We use the road distance and this month's EPRA pump prices.">
+    <meta property="twitter:image" content="https://ardena.co.ke/assets/ardena.png">
+
+    <title>Fuel estimate: what will your trip cost? | ardena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.ardena.xyz" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=61">
+    <link rel="stylesheet" href="/fuel.css?v=1">
+    <link rel="canonical" href="https://ardena.co.ke/fuel">
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ardena fuel estimate",
+        "description": "Estimate what a road trip in Kenya will cost in fuel, from the road distance, engine size and EPRA pump prices.",
+        "url": "https://ardena.co.ke/fuel",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KES" },
+        "isPartOf": { "@type": "WebSite", "name": "ardena", "url": "https://ardena.co.ke" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How accurate is the fuel estimate?", "acceptedAnswer": { "@type": "Answer", "text": "It is usually within the range shown, 12% either side of the best figure. Traffic, climbs, load, AC and speed all change real fuel use." } },
+          { "@type": "Question", "name": "Where do the pump prices come from?", "acceptedAnswer": { "@type": "Answer", "text": "From EPRA's monthly review, effective on the 15th. ardena uses the starting town's price when it has one and the national price otherwise." } },
+          { "@type": "Question", "name": "What does the gauge show?", "acceptedAnswer": { "@type": "Answer", "text": "How much would be left in a typical tank for that engine size if you started full, or how many refuelling stops to plan." } }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ardena.co.ke/" },
+          { "@type": "ListItem", "position": 2, "name": "Fuel estimate", "item": "https://ardena.co.ke/fuel" }
+        ]
+      }
+    ]
+    </script>
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script src="https://t.contentsquare.net/uxa/615cb913014ec.js"></script>
+  </head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <a href="/" class="nav-brand-link">
+                    <img src="/assets/ardena.png" alt="ardena" class="nav-logo">
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/host" class="nav-link">Host</a></li>
+                <li><a href="/drive" class="nav-link">Drive</a></li>
+                <li><a href="/partnerships" class="nav-link">Partners</a></li>
+                <li><a href="/location" class="nav-link">Location</a></li>
+                <li class="nav-item-has-dropdown nav-menu-item--desktop-only">
+                    <span class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <div class="nav-dropdown-panel" aria-hidden="true">
+                        <div class="nav-dropdown-inner">
+                            <div class="nav-dropdown-grid">
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Company</span>
+                                    <a href="/about" class="nav-dropdown-link">About us<span class="nav-dropdown-desc">Who we are</span></a>
+                                    <a href="/teams" class="nav-dropdown-link">Team<span class="nav-dropdown-desc">Meet the team</span></a>
+                                    <a href="/careers" class="nav-dropdown-link">Careers<span class="nav-dropdown-desc">Open positions</span></a>
+                                    <a href="/applications" class="nav-dropdown-link">Applications<span class="nav-dropdown-desc">Download our apps</span></a>
+                                    <a href="/refer" class="nav-dropdown-link">Refer &amp; earn<span class="nav-dropdown-desc">Earn up to KSh 3,500</span></a>
+                                    <a href="/fuel" class="nav-dropdown-link">Fuel estimate<span class="nav-dropdown-desc">What a trip costs in fuel</span></a>
+                                </div>
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Support</span>
+                                    <a href="/help" class="nav-dropdown-link">Help<span class="nav-dropdown-desc">FAQs & support</span></a>
+                                    <a href="/help" class="nav-dropdown-link">Contact<span class="nav-dropdown-desc">Get in touch</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item-has-dropdown nav-menu-item--desktop-only">
+                    <span class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Legal</span>
+                    <div class="nav-dropdown-panel" aria-hidden="true">
+                        <div class="nav-dropdown-inner">
+                            <div class="nav-dropdown-grid">
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Legal</span>
+                                    <a href="/terms" class="nav-dropdown-link">Terms & conditions<span class="nav-dropdown-desc">Usage terms</span></a>
+                                    <a href="/privacy" class="nav-dropdown-link">Privacy policy<span class="nav-dropdown-desc">Your data</span></a>
+                                    <a href="/legal" class="nav-dropdown-link">Legal<span class="nav-dropdown-desc">Legal information</span></a>
+                                </div>
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Legal</span>
+                                    <a href="/insurance" class="nav-dropdown-link">Insurance & protection<span class="nav-dropdown-desc">Coverage details</span></a>
+                                    <a href="/delete-account" class="nav-dropdown-link">Delete account & data<span class="nav-dropdown-desc">Account removal</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-menu-item--mobile-only"><a href="/about" class="nav-link">About</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/teams" class="nav-link">Team</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/help" class="nav-link">Help</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/careers" class="nav-link">Careers</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/refer" class="nav-link">Refer &amp; earn</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/fuel" class="nav-link">Fuel estimate</a></li>
+            </ul>
+            <div class="nav-end">
+                <a href="/help" class="nav-contact-link nav-menu-item--desktop-only">Contact us</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="fuel-page">
+        <section class="fuel-hero" aria-labelledby="fuel-hero-title">
+            <div class="container fuel-hero-inner">
+                <p class="fuel-label">Fuel estimate</p>
+                <h1 id="fuel-hero-title" class="fuel-hero-title">What will your trip cost in fuel?</h1>
+                <p class="fuel-hero-sub">Pick where you're going and the car you'll drive. We use the road distance and this month's EPRA pump prices, the same way the ardena app does.</p>
+            </div>
+
+            <div class="container" id="estimator">
+                <div class="fuel-estimator">
+                    <form class="fuel-form" id="fuelForm" novalidate autocomplete="off">
+                        <fieldset class="fuel-group">
+                            <legend class="fuel-group-title">Your route</legend>
+
+                            <div class="fuel-route">
+                                <div class="fuel-route-rail" aria-hidden="true">
+                                    <span class="fuel-dot fuel-dot--from"></span>
+                                    <span class="fuel-rail-line"></span>
+                                    <span class="fuel-dot fuel-dot--to"></span>
+                                </div>
+                                <div class="fuel-route-fields">
+                                    <div class="fuel-town">
+                                        <label for="fuelFrom" class="visually-hidden">From</label>
+                                        <input id="fuelFrom" class="fuel-town-input" type="text" placeholder="Starting town" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fuelFromList" spellcheck="false">
+                                        <ul class="fuel-town-list" id="fuelFromList" role="listbox" aria-label="Towns" hidden></ul>
+                                    </div>
+                                    <div class="fuel-town">
+                                        <label for="fuelTo" class="visually-hidden">To</label>
+                                        <input id="fuelTo" class="fuel-town-input" type="text" placeholder="Where to?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fuelToList" spellcheck="false">
+                                        <ul class="fuel-town-list" id="fuelToList" role="listbox" aria-label="Towns" hidden></ul>
+                                    </div>
+                                </div>
+                                <button type="button" class="fuel-swap" id="fuelSwap" aria-label="Swap start and destination">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v14M7 4 3.5 7.5M7 4l3.5 3.5M17 20V6m0 14-3.5-3.5M17 20l3.5-3.5"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="fuel-seg fuel-seg--2" role="radiogroup" aria-label="Trip">
+                                <label><input type="radio" name="trip" value="oneway" checked><span>One way</span></label>
+                                <label><input type="radio" name="trip" value="return"><span>Return trip</span></label>
+                            </div>
+
+                            <div class="fuel-field">
+                                <label for="fuelExtra">Driving around once you're there <output id="fuelExtraOut" for="fuelExtra">20 km</output></label>
+                                <input type="range" id="fuelExtra" class="fuel-range" min="0" max="300" step="10" value="20">
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="fuel-group">
+                            <legend class="fuel-group-title">Your car</legend>
+
+                            <div class="fuel-seg fuel-seg--4" role="radiogroup" aria-label="Fuel type">
+                                <label><input type="radio" name="fuel" value="Petrol" checked><span>Petrol</span></label>
+                                <label><input type="radio" name="fuel" value="Diesel"><span>Diesel</span></label>
+                                <label><input type="radio" name="fuel" value="Hybrid"><span>Hybrid</span></label>
+                                <label><input type="radio" name="fuel" value="Electric"><span>Electric</span></label>
+                            </div>
+
+                            <div class="fuel-field">
+                                <label for="fuelCc">Engine size <output id="fuelCcOut" for="fuelCc">1.5L · 1,500 cc</output></label>
+                                <input type="range" id="fuelCc" class="fuel-range" min="0" max="9" step="1" value="2" aria-describedby="fuelCcHint">
+                                <div class="fuel-range-scale" aria-hidden="true"><span style="--at:0">1.0L</span><span style="--at:0.4444">2.0L</span><span style="--at:0.6667">3.0L</span><span style="--at:1">4.0L+</span></div>
+                                <p class="fuel-hint" id="fuelCcHint">Not sure? A Vitz or Note is about 1.0 to 1.3L, an Axio or Fielder 1.5L, a Harrier or X-Trail 2.0 to 2.5L, a Prado 2.7 to 3.0L.</p>
+                            </div>
+
+                            <div class="fuel-field">
+                                <span class="fuel-field-label" id="fuelStyleLabel">How you drive</span>
+                                <div class="fuel-seg fuel-seg--3" role="radiogroup" aria-labelledby="fuelStyleLabel">
+                                    <label><input type="radio" name="style" value="gentle"><span>Gentle</span></label>
+                                    <label><input type="radio" name="style" value="mixed" checked><span>Mixed</span></label>
+                                    <label><input type="radio" name="style" value="hard"><span>Hard</span></label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="fuel-group fuel-group--row">
+                            <legend class="visually-hidden">Price and people</legend>
+                            <div class="fuel-field">
+                                <label for="fuelPrice"><span id="fuelPriceUnit">KSh per litre</span> <span class="fuel-price-note" id="fuelPriceNote">Typical price</span></label>
+                                <input type="number" id="fuelPrice" class="fuel-input" min="1" max="1000" step="0.01" value="177" inputmode="decimal">
+                            </div>
+                            <div class="fuel-field">
+                                <label for="fuelPeople">Splitting the cost</label>
+                                <div class="fuel-stepper">
+                                    <button type="button" data-step="-1" aria-label="Fewer people">&minus;</button>
+                                    <input type="number" id="fuelPeople" min="1" max="8" step="1" value="1" inputmode="numeric">
+                                    <button type="button" data-step="1" aria-label="More people">+</button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+
+                    <div class="fuel-result" id="fuelResult" aria-live="polite">
+                        <!-- the pump -->
+                        <div class="fuel-pump" id="fuelPump">
+                            <div class="fuel-pump-head">
+                                <span class="fuel-pump-brand">ardena</span>
+                                <span class="fuel-pump-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="fuel-pump-screen">
+                                <div class="fuel-pump-row fuel-pump-row--total">
+                                    <span class="fuel-pump-key">KSh</span>
+                                    <span class="fuel-pump-digits" id="pumpTotal">0</span>
+                                </div>
+                                <div class="fuel-pump-row">
+                                    <span class="fuel-pump-key" id="pumpUnitLabel">Litres</span>
+                                    <span class="fuel-pump-digits" id="pumpUnits">0.0</span>
+                                </div>
+                                <div class="fuel-pump-row">
+                                    <span class="fuel-pump-key" id="pumpPriceLabel">KSh / litre</span>
+                                    <span class="fuel-pump-digits" id="pumpPrice">0.00</span>
+                                </div>
+                            </div>
+                            <svg class="fuel-pump-hose" viewBox="0 0 120 150" aria-hidden="true">
+                                <path class="fuel-hose" d="M8 6 C 8 70, 40 132, 76 118 S 102 70, 96 44"/>
+                                <path class="fuel-hose-flow" d="M8 6 C 8 70, 40 132, 76 118 S 102 70, 96 44"/>
+                                <g class="fuel-nozzle" transform="translate(96 44) rotate(-12)">
+                                    <rect x="-7" y="-26" width="14" height="28" rx="3"/>
+                                    <path d="M-4 -26 L-4 -40 L14 -48 L16 -44 L2 -36 L2 -26 Z"/>
+                                    <path class="fuel-drop" d="M15 -40 c0 0 -4 5 -4 7.5 a4 4 0 0 0 8 0 c0 -2.5 -4 -7.5 -4 -7.5z"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="fuel-answer">
+                            <p class="fuel-label">Fuel, roughly</p>
+                            <p class="fuel-headline" id="fuelHeadline">Working it out</p>
+                            <p class="fuel-per" id="fuelPer" hidden></p>
+                        </div>
+
+                        <!-- the gauge -->
+                        <div class="fuel-gauge" id="fuelGauge">
+                            <svg viewBox="0 0 220 136" role="img" aria-labelledby="gaugeCaption">
+                                <path class="fuel-gauge-track" d="M20 110 A 90 90 0 0 1 200 110"/>
+                                <path class="fuel-gauge-arc" id="gaugeArc" d="M20 110 A 90 90 0 0 1 200 110"/>
+                                <g class="fuel-gauge-ticks">
+                                    <line x1="20" y1="110" x2="32" y2="110"/>
+                                    <line x1="46.4" y1="46.4" x2="54.9" y2="54.9"/>
+                                    <line x1="110" y1="20" x2="110" y2="32"/>
+                                    <line x1="173.6" y1="46.4" x2="165.1" y2="54.9"/>
+                                    <line x1="200" y1="110" x2="188" y2="110"/>
+                                </g>
+                                <text x="26" y="132" text-anchor="middle" class="fuel-gauge-end fuel-gauge-end--e">E</text>
+                                <text x="194" y="132" text-anchor="middle" class="fuel-gauge-end">F</text>
+                                <g class="fuel-gauge-icon" transform="translate(99 62)">
+                                    <path d="M2 18V3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15M0 18h16M14 7h2.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V6l-3-3M4 6h8"/>
+                                </g>
+                                <g class="fuel-gauge-needle" id="gaugeNeedle">
+                                    <path d="M110 110 L106.5 104 L110 34 L113.5 104 Z"/>
+                                </g>
+                                <circle cx="110" cy="110" r="8" class="fuel-gauge-hub"/>
+                            </svg>
+                            <div class="fuel-gauge-text">
+                                <p class="fuel-gauge-label" id="gaugeLabel">Fuel</p>
+                                <p class="fuel-gauge-caption" id="gaugeCaption">Start full and see what's left</p>
+                                <p class="fuel-gauge-tank" id="gaugeTank"></p>
+                            </div>
+                        </div>
+
+                        <dl class="fuel-rows">
+                            <div><dt>Route</dt><dd id="rowRoute">&nbsp;</dd></div>
+                            <div><dt>Distance</dt><dd><span id="rowKm">0 km</span> <span class="fuel-tag" id="rowKmNote">approximate</span></dd></div>
+                            <div id="rowTime" hidden><dt>Driving time</dt><dd id="rowTimeVal"></dd></div>
+                            <div><dt>Fuel use</dt><dd id="rowEff">&nbsp;</dd></div>
+                        </dl>
+                        <p class="fuel-foot">An estimate, not a quote. Traffic, hills, AC and load all move the real figure, so we show a range.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fuel-routes" aria-labelledby="fuel-routes-title">
+            <div class="container">
+                <div class="fuel-section-head">
+                    <h2 id="fuel-routes-title" class="fuel-section-title">Popular drives</h2>
+                    <p class="fuel-section-intro">Tap one to load it into the estimate.</p>
+                </div>
+                <ul class="fuel-route-cards">
+                    <li><button type="button" data-route="Nairobi|Mombasa|oneway"><span class="fuel-rc-from">Nairobi</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Mombasa</span><span class="fuel-rc-meta">One way · the A109</span></button></li>
+                    <li><button type="button" data-route="Nairobi|Naivasha|return"><span class="fuel-rc-from">Nairobi</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Naivasha</span><span class="fuel-rc-meta">Return · weekend away</span></button></li>
+                    <li><button type="button" data-route="Nakuru|Kisumu|oneway"><span class="fuel-rc-from">Nakuru</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Kisumu</span><span class="fuel-rc-meta">One way · to the lake</span></button></li>
+                    <li><button type="button" data-route="Nairobi|Maasai Mara|return"><span class="fuel-rc-from">Nairobi</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Maasai Mara</span><span class="fuel-rc-meta">Return · safari</span></button></li>
+                    <li><button type="button" data-route="Nairobi|Nanyuki|return"><span class="fuel-rc-from">Nairobi</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Nanyuki</span><span class="fuel-rc-meta">Return · Mount Kenya</span></button></li>
+                    <li><button type="button" data-route="Mombasa|Diani|return"><span class="fuel-rc-from">Mombasa</span><span class="fuel-rc-arrow" aria-hidden="true"></span><span class="fuel-rc-to">Diani</span><span class="fuel-rc-meta">Return · the south coast</span></button></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="fuel-how" aria-labelledby="fuel-how-title">
+            <div class="container">
+                <div class="fuel-section-head">
+                    <h2 id="fuel-how-title" class="fuel-section-title">How we work it out</h2>
+                    <p class="fuel-section-intro">Three numbers, and nothing hidden.</p>
+                </div>
+                <ol class="fuel-how-list">
+                    <li>
+                        <span class="fuel-how-num">01</span>
+                        <h3>Distance by road</h3>
+                        <p>We ask our routing service for the driving distance between the two towns. Until it answers, we use the straight line plus 25%, which lands close on Kenyan highways.</p>
+                    </li>
+                    <li>
+                        <span class="fuel-how-num">02</span>
+                        <h3>Fuel use from engine size</h3>
+                        <p>A typical petrol car's real-world km per litre for its engine size. Diesels go about 20% further, hybrids about 50%. Gentle driving saves around 8%; hard driving costs around 15%.</p>
+                    </li>
+                    <li>
+                        <span class="fuel-how-num">03</span>
+                        <h3>This month's pump price</h3>
+                        <p>EPRA sets pump prices on the 14th of every month. We enter them for your starting town, falling back to the national price. You can type your own.</p>
+                    </li>
+                </ol>
+
+                <div class="fuel-table-wrap">
+                    <table class="fuel-table">
+                        <caption>Real-world fuel use for a typical petrol car</caption>
+                        <thead><tr><th scope="col">Engine</th><th scope="col">km per litre</th><th scope="col">Litres per 100 km</th></tr></thead>
+                        <tbody>
+                            <tr><td>Up to 1.0L</td><td>18</td><td>5.6</td></tr>
+                            <tr><td>1.3L</td><td>16</td><td>6.3</td></tr>
+                            <tr><td>1.5L</td><td>14.5</td><td>6.9</td></tr>
+                            <tr><td>1.8L</td><td>13</td><td>7.7</td></tr>
+                            <tr><td>2.0L</td><td>11.5</td><td>8.7</td></tr>
+                            <tr><td>2.5L</td><td>10</td><td>10.0</td></tr>
+                            <tr><td>3.0L</td><td>8.5</td><td>11.8</td></tr>
+                            <tr><td>4.0L</td><td>7</td><td>14.3</td></tr>
+                            <tr><td>Above 4.0L</td><td>6</td><td>16.7</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="fuel-cta" aria-labelledby="fuel-cta-title">
+            <div class="container fuel-cta-inner">
+                <div>
+                    <h2 id="fuel-cta-title" class="fuel-cta-title">Need a car for the trip?</h2>
+                    <p class="fuel-cta-text">Rent from verified hosts across Kenya. Every car in the ardena app has its own fuel estimate, worked out for its exact engine.</p>
+                </div>
+                <div class="fuel-cta-actions">
+                    <a href="https://booking.ardena.co.ke" class="fuel-btn fuel-btn--light" target="_blank" rel="noopener noreferrer">Find a car</a>
+                    <a href="/applications" class="fuel-btn fuel-btn--ghost">Get the app</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="fuel-faq" aria-labelledby="fuel-faq-title">
+            <div class="container fuel-faq-inner">
+                <div class="fuel-section-head">
+                    <h2 id="fuel-faq-title" class="fuel-section-title">Questions</h2>
+                    <p class="fuel-section-intro">Anything else? WhatsApp us on +254 707 856 829 or email <a href="mailto:support@ardena.co.ke">support@ardena.co.ke</a>.</p>
+                </div>
+                <div class="fuel-faq-list">
+                    <details class="fuel-faq-item" open>
+                        <summary>How accurate is the estimate?</summary>
+                        <div><p>It's usually within the range we show, which is 12% either side of our best figure. Heavy traffic, climbs, a full boot, AC and speed all change what a car really uses.</p></div>
+                    </details>
+                    <details class="fuel-faq-item">
+                        <summary>Where do the pump prices come from?</summary>
+                        <div><p>From EPRA's monthly review, which takes effect on the 15th. Prices differ a little by town, so we use your starting town's price when we have it and the national price when we don't.</p></div>
+                    </details>
+                    <details class="fuel-faq-item">
+                        <summary>I don't know my car's engine size.</summary>
+                        <div><p>It's often on the back of the car (1.5, 2.0) or in the logbook. If you're renting with ardena, open the car in the app and tap "Going far?" for an estimate made for that exact car.</p></div>
+                    </details>
+                    <details class="fuel-faq-item">
+                        <summary>Does a rented car come with a full tank?</summary>
+                        <div><p>Each host sets their own fuel policy, shown on the car's page. Most ask you to return the car with the same level you got it at.</p></div>
+                    </details>
+                    <details class="fuel-faq-item">
+                        <summary>What does the gauge show?</summary>
+                        <div><p>How much would be left in a typical tank for that engine size if you started full. If the trip needs more than one tank, it tells you how many stops to plan.</p></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-wrapper">
+            <div class="footer-top">
+                    <a href="/" class="footer-brand">
+                        <img src="/assets/ardena.png" alt="ardena" class="footer-logo">
+                    </a>
+                    <p class="footer-tagline">Trusted car rental in Kenya. Connecting verified owners and renters.</p>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-main">
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Company</h4>
+                        <ul class="footer-links">
+                        <li><a href="/about">About us</a></li>
+                        <li><a href="/teams">Team</a></li>
+                        <li><a href="/newsroom">Newsroom</a></li>
+                        <li><a href="/applications">Applications</a></li>
+
+                        <li><a href="https://business.ardena.co.ke" target="_blank" rel="noopener noreferrer">Ardena Business</a></li>
+                        <li><a href="https://brandfetch.com/ardena.co.ke" target="_blank" rel="noopener noreferrer">Brand Kit</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Navigation</h4>
+                        <ul class="footer-links">
+                            <li><a href="/">Home</a></li>
+                            <li><a href="https://booking.ardena.co.ke" target="_blank" rel="noopener noreferrer">Book now</a></li>
+                            <li><a href="/host">Host</a></li>
+                            <li><a href="/drive">Drive with Ardena</a></li>
+                            <li><a href="/car-tracker">Car trackers</a></li>
+                            <li><a href="/help">Help</a></li>
+                            <li><a href="/status">Status</a></li>
+                            <li><a href="/refer">Refer &amp; earn</a></li>
+                            <li><a href="/affiliate">Affiliates</a></li>
+                            <li><a href="/fuel">Fuel estimate</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Locations</h4>
+                        <ul class="footer-links">
+                            <li><a href="/car-rental-nairobi">Nairobi</a></li>
+                            <li><a href="/car-rental-mombasa">Mombasa</a></li>
+                            <li><a href="/car-rental-kisumu">Kisumu</a></li>
+                            <li><a href="/car-rental-nakuru">Nakuru</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Contact</h4>
+                        <ul class="footer-contact">
+                            <li><a href="mailto:support@ardena.co.ke"><span class="footer-contact-icon" aria-hidden="true">✉</span> support@ardena.co.ke</a></li>
+                            <li><span class="footer-contact-icon" aria-hidden="true">☎</span> +254 707 856 829</li>
+                            <li><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span> Nakuru, Kenya</li>
+                        </ul>
+                    </div>
+                    <div class="footer-social-block">
+                        <div class="footer-social">
+                            <a href="https://x.com/ardenacarrental" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="https://www.linkedin.com/company/ardena-group/" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                            <a href="https://www.instagram.com/ardena_carrental" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            <a href="https://vm.tiktok.com/ZS9RaPxsdJxNK-LfM8K/" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.67 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+                            <a href="https://wa.me/254707856829" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.04 0C5.5 0 .17 5.32.17 11.86c0 2.09.55 4.14 1.6 5.95L0 24l6.35-1.66a11.84 11.84 0 0 0 5.67 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.16-3.38-8.44zm-8.49 18.3h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.22-3.77.99 1.01-3.67-.23-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.11 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.74-1.64-2.03-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.66-.51h-.56c-.2 0-.52.07-.79.38-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.2 3.06c.15.2 2.08 3.18 5.04 4.46.71.3 1.27.49 1.7.62.71.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.41.25-.7.25-1.3.18-1.42-.08-.12-.27-.2-.57-.35z"/></svg></a>
+                        </div>
+                        <div class="footer-store-badges">
+                            <a href="https://apps.apple.com/app/ardena/id6772513965" class="footer-store-badge footer-store-badge--appstore" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
+                                <img src="/assets/appstore.png" alt="" class="footer-store-badge-img" width="135" height="40" decoding="async">
+                            </a>
+                            <a href="https://play.google.com/store/apps/dev?id=6656048407762494190" class="footer-store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+                                <img src="/assets/play.png" alt="" class="footer-store-badge-img" width="135" height="40" decoding="async">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-bottom">
+                    <p class="footer-copyright">&copy; 2026 Ardena Platforms Africa Ltd. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="/terms">Terms & conditions</a>
+                        <a href="/privacy">Privacy policy</a>
+                        <a href="/legal">Legal</a>
+                        <a href="/insurance">Insurance & protection</a>
+                        <a href="/delete-account">Delete account & data</a>
+                    </div>
+                </div>
+        </div>
+    </footer>
+
+    <a
+      href="https://linktr.ee/ardenaPlatforms"
+      class="linktree-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ardena platforms on Linktree"
+    >
+      <img
+        src="/assets/linktreelogo.png"
+        alt=""
+        class="linktree-float-icon"
+        width="24"
+        height="24"
+        decoding="async"
+        fetchpriority="low"
+      />
+      <span class="linktree-float-text">Linktree</span>
+    </a>
+
+    <!-- Vercel Speed Insights: events flush when you switch tab or leave the page (not only on load) -->
+    <script>
+      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js" data-sdkn="@vercel/speed-insights" data-sdkv="2.0.0"></script>
+    <script src="script.js?v=24"></script>
+    <script src="/fuel.js?v=1"></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6270f0c14ab4ec4b223c4e01ee85657"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -125,14 +125,24 @@
   status = 200
 
 [[redirects]]
-  from = "/drives"
-  to = "/drives.html"
+  from = "/fuel"
+  to = "/fuel.html"
   status = 200
 
 [[redirects]]
-  from = "/drives/"
-  to = "/drives.html"
+  from = "/fuel/"
+  to = "/fuel.html"
   status = 200
+
+[[redirects]]
+  from = "/drives"
+  to = "/fuel"
+  status = 301
+
+[[redirects]]
+  from = "/drives/"
+  to = "/fuel"
+  status = 301
 
 [[redirects]]
   from = "/status"

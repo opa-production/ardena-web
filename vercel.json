@@ -46,8 +46,8 @@
     { "source": "/status/", "destination": "/status.html" },
     { "source": "/affiliate", "destination": "/affiliate.html" },
     { "source": "/affiliate/", "destination": "/affiliate.html" },
-    { "source": "/drives", "destination": "/drives.html" },
-    { "source": "/drives/", "destination": "/drives.html" },
+    { "source": "/fuel", "destination": "/fuel.html" },
+    { "source": "/fuel/", "destination": "/fuel.html" },
     { "source": "/newsroom", "destination": "/newsroom.html" },
     { "source": "/newsroom/", "destination": "/newsroom.html" },
     { "source": "/newsroom/write", "destination": "/newsroom-write.html" },
@@ -59,7 +59,10 @@
   ],
   "redirects": [
     { "source": "/fleet", "destination": "https://booking.ardena.co.ke", "permanent": true },
-    { "source": "/fleet/", "destination": "https://booking.ardena.co.ke", "permanent": true }
+    { "source": "/fleet/", "destination": "https://booking.ardena.co.ke", "permanent": true },
+    { "source": "/drives", "destination": "/fuel", "permanent": true },
+    { "source": "/drives/", "destination": "/fuel", "permanent": true },
+    { "source": "/drives.html", "destination": "/fuel", "permanent": true }
   ],
   "headers": [
     {
