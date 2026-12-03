@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=50">
     <link rel="canonical" href="https://ardena.co.ke/status">
-    <link rel="stylesheet" href="/status.css?v=2">
+    <link rel="stylesheet" href="/status.css?v=3">
     <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
     <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
     <script defer src="/_vercel/insights/script.js"></script>
@@ -133,25 +133,29 @@
 
         <section class="status-section">
             <div class="status-wrap">
-                <div class="status-uptime-head">
-                    <h2 class="status-h2">Uptime</h2>
-                    <div class="status-range" role="tablist" aria-label="Uptime window">
-                        <button type="button" class="status-range-btn" data-days="30" role="tab" aria-selected="false">30 days</button>
-                        <button type="button" class="status-range-btn" data-days="60" role="tab" aria-selected="false">60 days</button>
-                        <button type="button" class="status-range-btn is-active" data-days="90" role="tab" aria-selected="true">90 days</button>
+                <div class="status-panel">
+                    <div class="status-panel-head">
+                        <div class="status-uptime-head">
+                            <h2 class="status-h2">Uptime</h2>
+                            <div class="status-range" role="tablist" aria-label="Uptime window">
+                                <button type="button" class="status-range-btn" data-days="30" role="tab" aria-selected="false">30 days</button>
+                                <button type="button" class="status-range-btn" data-days="60" role="tab" aria-selected="false">60 days</button>
+                                <button type="button" class="status-range-btn is-active" data-days="90" role="tab" aria-selected="true">90 days</button>
+                            </div>
+                        </div>
+                        <ul class="status-legend" aria-label="Legend">
+                            <li><span class="status-swatch is-operational"></span>Operational</li>
+                            <li><span class="status-swatch is-degraded"></span>Degraded</li>
+                            <li><span class="status-swatch is-partial_outage"></span>Partial outage</li>
+                            <li><span class="status-swatch is-major_outage"></span>Major outage</li>
+                            <li><span class="status-swatch is-no_data"></span>No data</li>
+                        </ul>
                     </div>
-                </div>
-                <ul class="status-legend" aria-label="Legend">
-                    <li><span class="status-swatch is-operational"></span>Operational</li>
-                    <li><span class="status-swatch is-degraded"></span>Degraded</li>
-                    <li><span class="status-swatch is-partial_outage"></span>Partial outage</li>
-                    <li><span class="status-swatch is-major_outage"></span>Major outage</li>
-                    <li><span class="status-swatch is-no_data"></span>No data</li>
-                </ul>
-                <div class="status-components" id="statusComponents" aria-busy="true">
-                    <div class="status-card status-card--skeleton"></div>
-                    <div class="status-card status-card--skeleton"></div>
-                    <div class="status-card status-card--skeleton"></div>
+                    <div class="status-components" id="statusComponents" aria-busy="true">
+                        <div class="status-card status-card--skeleton"></div>
+                        <div class="status-card status-card--skeleton"></div>
+                        <div class="status-card status-card--skeleton"></div>
+                    </div>
                 </div>
                 <noscript><p class="status-note">Enable JavaScript to see live platform status.</p></noscript>
             </div>

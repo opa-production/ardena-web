@@ -179,11 +179,22 @@
 .is-no_data.status-swatch, .status-bar.is-no_data { background: var(--st-nodata); }
 
 /* ------------------------------------------------------------- components */
-.status-components {
+.status-panel {
   background: #fff;
   border: 1px solid var(--st-card-border);
   border-radius: 0;
   overflow: hidden;
+}
+
+.status-panel-head {
+  padding: 1.35rem 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--st-card-border);
+}
+
+.status-panel-head .status-legend { margin: 1rem 0 0; }
+
+.status-components {
+  background: #fff;
 }
 
 .status-card {
@@ -357,6 +368,7 @@
 @media (max-width: 640px) {
   .status-hero { padding-top: 2rem; }
   .status-card { padding: 1.1rem 1rem 0.9rem; }
+  .status-panel-head { padding: 1.1rem 1rem; }
   .status-banner { padding: 1.1rem 1rem; }
   .status-incident { padding: 1.1rem 1rem; }
   .status-bars { height: 34px; gap: 1px; }
