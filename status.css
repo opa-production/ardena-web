@@ -193,6 +193,20 @@
 
 .status-panel-head .status-legend { margin: 1rem 0 0; }
 
+/* Rows inside a panel (past incidents): flat, divided by hairlines */
+.status-panel-list > .status-note {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.status-panel-list .status-incident {
+  border: 0;
+  border-top: 1px solid var(--st-card-border);
+  margin: 0;
+}
+
+.status-panel-list .status-incident:first-child { border-top: 0; }
+
 .status-components {
   background: #fff;
 }
@@ -369,6 +383,7 @@
   .status-hero { padding-top: 2rem; }
   .status-card { padding: 1.1rem 1rem 0.9rem; }
   .status-panel-head { padding: 1.1rem 1rem; }
+  .status-panel-list > .status-note { padding: 1.1rem 1rem; }
   .status-banner { padding: 1.1rem 1rem; }
   .status-incident { padding: 1.1rem 1rem; }
   .status-bars { height: 34px; gap: 1px; }
