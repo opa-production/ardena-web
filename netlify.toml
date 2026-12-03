@@ -156,13 +156,13 @@
 
 [[redirects]]
   from = "/status"
-  to = "/status.html"
-  status = 200
+  to = "https://status.ardena.co.ke"
+  status = 301
 
 [[redirects]]
   from = "/status/"
-  to = "/status.html"
-  status = 200
+  to = "https://status.ardena.co.ke"
+  status = 301
 
 [[redirects]]
   from = "/newsroom"

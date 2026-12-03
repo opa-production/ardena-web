@@ -42,8 +42,6 @@
     { "source": "/dojah-partnership/", "destination": "/dojah-partnership.html" },
     { "source": "/refer", "destination": "/refer.html" },
     { "source": "/refer/", "destination": "/refer.html" },
-    { "source": "/status", "destination": "/status.html" },
-    { "source": "/status/", "destination": "/status.html" },
     { "source": "/affiliate", "destination": "/affiliate.html" },
     { "source": "/affiliate/", "destination": "/affiliate.html" },
     { "source": "/fuel-calculator", "destination": "/fuel-calculator.html" },
@@ -58,6 +56,9 @@
     { "source": "/newsroom/:slug/", "destination": "/newsroom-article.html" }
   ],
   "redirects": [
+    { "source": "/status", "destination": "https://status.ardena.co.ke", "permanent": true },
+    { "source": "/status/", "destination": "https://status.ardena.co.ke", "permanent": true },
+    { "source": "/status.html", "destination": "https://status.ardena.co.ke", "permanent": true },
     { "source": "/fleet", "destination": "https://booking.ardena.co.ke", "permanent": true },
     { "source": "/fleet/", "destination": "https://booking.ardena.co.ke", "permanent": true },
     { "source": "/fuel", "destination": "/fuel-calculator", "permanent": true },
