@@ -45,18 +45,17 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 1.1rem 1.25rem;
-  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0;
   background: #fff;
   border: 1px solid var(--st-card-border);
-  border-left: 5px solid var(--st-nodata);
 }
 
 .status-banner-icon {
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
   display: grid;
   place-items: center;
   color: #fff;
@@ -85,13 +84,9 @@
   animation: status-pulse 1.2s ease-in-out infinite;
 }
 
-.status-banner.is-operational { border-left-color: var(--st-operational); }
 .status-banner.is-operational .status-banner-icon { background: var(--st-operational); }
-.status-banner.is-degraded { border-left-color: var(--st-degraded); }
 .status-banner.is-degraded .status-banner-icon { background: var(--st-degraded); }
-.status-banner.is-partial_outage { border-left-color: var(--st-partial); }
 .status-banner.is-partial_outage .status-banner-icon { background: var(--st-partial); }
-.status-banner.is-major_outage { border-left-color: var(--st-major); }
 .status-banner.is-major_outage .status-banner-icon { background: var(--st-major); }
 .status-banner.is-no_data .status-banner-icon { background: #94a3b8; }
 
@@ -147,7 +142,7 @@
   content: "";
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--st-operational);
 }
 
@@ -159,6 +154,7 @@
   margin: 1rem 0 1.25rem;
   padding: 0;
   font-size: 0.9rem;
+  line-height: 1;
   color: var(--text-secondary);
 }
 
@@ -171,7 +167,7 @@
 .status-swatch {
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: 0;
   display: inline-block;
 }
 
@@ -186,7 +182,7 @@
 .status-components {
   background: #fff;
   border: 1px solid var(--st-card-border);
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -257,7 +253,7 @@
 .status-bar {
   flex: 1 1 0;
   min-width: 0;
-  border-radius: 2px;
+  border-radius: 0;
   position: relative;
   cursor: default;
   transition: opacity 0.15s ease;
@@ -290,7 +286,7 @@
   font-size: 0.8rem;
   line-height: 1.4;
   padding: 0.45rem 0.65rem;
-  border-radius: 6px;
+  border-radius: 0;
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 10px));
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
@@ -303,15 +299,11 @@
 .status-incident {
   background: #fff;
   border: 1px solid var(--st-card-border);
-  border-left: 5px solid var(--st-degraded);
-  border-radius: 12px;
-  padding: 1.1rem 1.35rem;
+  border-radius: 0;
+  padding: 1.25rem 1.5rem;
   margin-top: 1rem;
 }
 
-.status-incident.is-partial_outage { border-left-color: var(--st-partial); }
-.status-incident.is-major_outage { border-left-color: var(--st-major); }
-.status-incident.is-resolved { border-left-color: var(--st-operational); }
 
 .status-incident-title {
   margin: 0;
@@ -365,6 +357,8 @@
 @media (max-width: 640px) {
   .status-hero { padding-top: 2rem; }
   .status-card { padding: 1.1rem 1rem 0.9rem; }
+  .status-banner { padding: 1.1rem 1rem; }
+  .status-incident { padding: 1.1rem 1rem; }
   .status-bars { height: 34px; gap: 1px; }
   .status-card-head { flex-direction: column; gap: 0.4rem; }
   .status-range { gap: 0.9rem; }
