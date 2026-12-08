@@ -31,7 +31,7 @@
 }
 
 .fuel-art-key {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -41,7 +41,7 @@
 .fuel-art-key--ink { fill: var(--f-ink); letter-spacing: 0.02em; font-size: 11px; }
 
 .fuel-art-digits {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 26px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -50,7 +50,7 @@
 }
 
 .fuel-art-end {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 20px;
   font-weight: 700;
   fill: var(--f-ink);
@@ -482,7 +482,7 @@
 .fuel-gauge-ticks line { stroke: var(--f-ink); stroke-width: 2.5; }
 
 .fuel-gauge-end {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 17px;
   font-weight: 700;
   fill: var(--f-ink);

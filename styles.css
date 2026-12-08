@@ -192,7 +192,7 @@ html {
 
 body {
   font-family:
-    "Space Grotesk",
+    "Manrope",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -772,7 +772,7 @@ body {
   margin-bottom: 1.5rem;
   line-height: 1.3;
   letter-spacing: -0.02em;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   position: relative;
   display: inline-block;
 }
@@ -784,7 +784,7 @@ body {
   opacity: 0.95;
   line-height: 1.6;
   font-weight: 400;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .hero-buttons {
@@ -824,6 +824,124 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+/* Hero platform picker: ardena.co.ke is the front door to every product */
+.hero-content:has(.hero-platforms) .hero-subtitle {
+  margin-bottom: 2rem;
+}
+
+.hero-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.hero-platform {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(15, 15, 15, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-platform:hover,
+.hero-platform:focus-visible {
+  background: rgba(15, 15, 15, 0.6);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.hero-platform:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.hero-platform--primary {
+  background: #fff;
+  color: #0a0a0a;
+  border-color: #fff;
+}
+
+.hero-platform--primary:hover,
+.hero-platform--primary:focus-visible {
+  background: #f2f2f2;
+  border-color: #f2f2f2;
+}
+
+.hero-platform-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.hero-platform-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.hero-platform-desc {
+  font-size: 0.9rem;
+  opacity: 0.78;
+  line-height: 1.4;
+}
+
+.hero-platform-url {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.hero-platform-arrow {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.hero-platform:hover .hero-platform-arrow {
+  transform: translateX(3px);
+}
+
+.hero-app-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+}
+
+.hero-app-link:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+@media (max-width: 640px) {
+  .hero-platform {
+    grid-template-columns: 1fr auto;
+    padding: 1rem;
+  }
+
+  .hero-platform-url {
+    display: none;
+  }
+}
+
 /* Hero Traction Stats */
 .hero-traction {
   display: flex;
@@ -854,14 +972,14 @@ body {
   font-size: 2.5rem;
   font-weight: 600;
   color: #fff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   letter-spacing: -0.02em;
 }
 
 .traction-label {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.75);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-weight: 400;
 }
 
@@ -1595,7 +1713,7 @@ body {
   font-weight: 600;
   color: var(--border-color);
   line-height: 1;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .feature-content {
@@ -1659,7 +1777,7 @@ body {
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .feature-title {
@@ -1749,7 +1867,7 @@ body {
   color: var(--text-primary);
   opacity: 0.35;
   line-height: 1;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .trust-content {
@@ -2030,7 +2148,7 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
   color: #ffffff;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   line-height: 1.2;
 }
 
@@ -2575,7 +2693,7 @@ body {
   color: var(--text-primary);
   opacity: 0.4;
   line-height: 1;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .differentiator-content h3 {
@@ -3783,7 +3901,7 @@ body {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 1rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -4317,7 +4435,7 @@ body {
   font-weight: 600;
   color: var(--text-secondary);
   line-height: 1;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .host-step-content h3 {
@@ -9132,7 +9250,7 @@ body {
   color: var(--text-primary);
   letter-spacing: -0.03em;
   margin: 0 0 0.85rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .app-card-desc {
@@ -9184,7 +9302,7 @@ body {
   padding: 0.8rem 1.4rem;
   border-radius: 10px;
   transition: background 0.2s;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .app-download-btn:hover {
