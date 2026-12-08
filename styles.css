@@ -831,7 +831,13 @@ body {
 
 .hero-platforms {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
+  padding: 1.25rem 1.5rem 0.5rem;
+  background: rgba(10, 10, 10, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
 }
 
 .hero-platforms-label {
@@ -855,8 +861,8 @@ body {
   transition: border-color 0.25s ease;
 }
 
-.hero-platform:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+.hero-platforms-label + .hero-platform {
+  border-top: 0;
 }
 
 .hero-platform-num {
@@ -925,6 +931,10 @@ body {
 }
 
 @media (max-width: 640px) {
+  .hero-platforms {
+    padding: 1rem 1.1rem 0.25rem;
+  }
+
   .hero-platform {
     grid-template-columns: 1.75rem 1fr 1.25rem;
   }
