@@ -753,7 +753,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(8, 8, 8, 0.68);
+  background: rgba(8, 8, 8, 0.56);
   backdrop-filter: blur(14px) saturate(115%);
   -webkit-backdrop-filter: blur(14px) saturate(115%);
   -webkit-mask-image:
