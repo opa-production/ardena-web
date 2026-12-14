@@ -199,6 +199,62 @@ TOWNS.push(
     });
     return starts.concat(words).slice(0, limit || 6);
   }
+  // Any other place in Kenya comes from Photon (free search over OpenStreetMap),
+  // or from a pin dropped on the map.
+  var KE_BBOX = "33.8,-4.8,41.95,5.1";
+  function makePlace(name, lat, lng, sub) {
+    return { name: name, sub: sub || "", lat: lat, lng: lng, key: norm(name), custom: true };
+  }
+  function nearestTown(p) {
+    var best = null;
+    places.forEach(function (t) {
+      var d = straightKm(p, t);
+      if (!best || d < best.km) best = { place: t, km: d };
+    });
+    return best;
+  }
+  // The town whose EPRA price we use: the place itself, or a known town within 40 km.
+  function priceTown(p) {
+    if (!p) return "";
+    if (!p.custom) return p.name;
+    var n = nearestTown(p);
+    return n && n.km <= 40 ? n.place.name : "";
+  }
+  function photonLabel(props) {
+    var name = props.name || props.street || props.district || props.city || props.county || "";
+    var area = [props.district, props.city, props.county, props.state].filter(function (x, i, arr) {
+      return x && x !== name && arr.indexOf(x) === i;
+    });
+    return { name: name, sub: area.slice(0, 2).join(", ") };
+  }
+  function remoteSearch(q, signal) {
+    var url = "https://photon.komoot.io/api/?lang=en&limit=7&bbox=" + KE_BBOX + "&q=" + encodeURIComponent(q);
+    return fetch(url, { headers: { accept: "application/json" }, signal: signal })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var out = [];
+        ((d && d.features) || []).forEach(function (f) {
+          var pr = f.properties || {}, c = f.geometry && f.geometry.coordinates;
+          if (!c || (pr.countrycode && pr.countrycode !== "KE")) return;
+          var l = photonLabel(pr);
+          if (!l.name) return;
+          var dup = out.some(function (o) { return o.name === l.name && o.sub === l.sub; });
+          if (!dup) out.push(makePlace(l.name, c[1], c[0], l.sub));
+        });
+        return out;
+      })
+      .catch(function (e) { if (e && e.name === "AbortError") throw e; return null; });
+  }
+  function reverseName(lat, lng) {
+    return fetch("https://photon.komoot.io/reverse?lang=en&limit=1&lat=" + lat + "&lon=" + lng, { headers: { accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var f = d && d.features && d.features[0];
+        return f ? photonLabel(f.properties || {}) : null;
+      })
+      .catch(function () { return null; });
+  }
+
   function straightKm(a, b) {
     var R = 6371, rad = Math.PI / 180;
     var dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
@@ -210,12 +266,51 @@ TOWNS.push(
 
   // Road distance from the backend (Mapbox, cached there for 30 days). Points
   // are rounded to 2 decimals and A to B shares a key with B to A, like the app.
-  var routeCache = {};
+  var routeCache = {}, kmCache = {}, lineCache = {};
   function pointKey(p) { return p.lat.toFixed(2) + "," + p.lng.toFixed(2); }
   function routeKey(a, b) { var x = pointKey(a), y = pointKey(b); return x < y ? x + "|" + y : y + "|" + x; }
+  function pairKey(a, b) { return [a.lat, a.lng, b.lat, b.lng].map(function (n) { return n.toFixed(4); }).join(","); }
+
+  // Drawn route and driving time from OSRM (free, OpenStreetMap roads).
+  function getLine(a, b) {
+    var key = pairKey(a, b);
+    if (lineCache[key]) return lineCache[key];
+    var url = "https://router.project-osrm.org/route/v1/driving/" + a.lng + "," + a.lat + ";" + b.lng + "," + b.lat + "?overview=simplified&geometries=geojson";
+    var p = fetch(url, { headers: { accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var r0 = d && d.routes && d.routes[0];
+        var km = r0 ? r0.distance / 1000 : 0;
+        if (!r0 || !isFinite(km) || km <= 0 || km < straightKm(a, b) * 0.9) throw new Error("no route");
+        return { km: km, minutes: Math.round(r0.duration / 60), line: r0.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }) };
+      })
+      .catch(function () { delete lineCache[key]; return null; });
+    lineCache[key] = p;
+    return p;
+  }
+
+  // Distance, time and line for a pair. Two known towns use ardena's own routing
+  // distance (the same as the app); any other place uses OSRM.
+  function getRoute(a, b) {
+    var key = pairKey(a, b);
+    if (routeCache[key]) return routeCache[key];
+    var known = !a.custom && !b.custom;
+    var p = Promise.all([getLine(a, b), known ? getRoadKm(a, b) : Promise.resolve(null)]).then(function (r) {
+      var line = r[0], api = r[1];
+      if (!line && !api) { delete routeCache[key]; return null; }
+      return {
+        km: api ? api.km : line.km,
+        minutes: (api && api.minutes) || (line && line.minutes) || 0,
+        line: line ? line.line : null
+      };
+    });
+    routeCache[key] = p;
+    return p;
+  }
+
   function getRoadKm(a, b) {
     var key = routeKey(a, b);
-    if (routeCache[key]) return routeCache[key];
+    if (kmCache[key]) return kmCache[key];
     var p = fetch(API + "/route-distance?from=" + encodeURIComponent(pointKey(a)) + "&to=" + encodeURIComponent(pointKey(b)), { headers: { accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
@@ -224,8 +319,8 @@ TOWNS.push(
         if (!d || d.source !== "routing" || !isFinite(km) || km <= 0 || km < straightKm(a, b) * 0.9) throw new Error("no route");
         return { km: km, minutes: d.minutes };
       })
-      .catch(function () { delete routeCache[key]; return null; });
-    routeCache[key] = p;
+      .catch(function () { delete kmCache[key]; return null; });
+    kmCache[key] = p;
     return p;
   }
 
@@ -308,22 +403,86 @@ TOWNS.push(
     priceTouched: false
   };
 
-  function picked(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+  function picked(name) {
+    var hid = form.querySelector('input[type="hidden"][name="' + name + '"]');
+    if (hid) return hid.value;
+    var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : "";
+  }
   function num(id, min, max, fallback) {
     var v = parseFloat($(id).value);
     if (!isFinite(v)) return fallback;
     return Math.max(min, Math.min(max, v));
   }
 
+  // One way / return toggle: play the 9 rendered frames from where the knob is to where it should be.
+  var toggleEl = $("fuelToggle"), toggleAt = 0, toggleTo = 0, toggleRaf = 0;
+  function showToggle(f) { toggleAt = f; if (toggleEl) toggleEl.style.setProperty("--frame", Math.round(f)); }
+  function syncToggle() {
+    if (!toggleEl) return;
+    var to = picked("trip") === "return" ? 8 : 0;
+    if (to === toggleTo) return;
+    toggleTo = to;
+    cancelAnimationFrame(toggleRaf);
+    if (reduceMotion) { showToggle(to); return; }
+    var from = toggleAt, start = performance.now(), dur = 300;
+    (function step() {
+      var t = Math.min(1, (performance.now() - start) / dur);
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      showToggle(from + (to - from) * e);
+      if (t < 1) toggleRaf = requestAnimationFrame(step); else showToggle(to);
+    })();
+    setTimeout(function () { if (toggleTo === to) showToggle(to); }, dur + 100);
+  }
+
+  // Drag the knob: it follows the pointer between the two stops, then snaps to the nearer one.
+  if (toggleEl && window.PointerEvent) {
+    var drag = null, justDragged = false;
+    toggleEl.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button > 0) return;
+      drag = { x: e.clientX, id: e.pointerId, moved: false };
+    });
+    toggleEl.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) < 5) return;
+        drag.moved = true;
+        cancelAnimationFrame(toggleRaf);
+        try { toggleEl.setPointerCapture(e.pointerId); } catch (err) {}
+        toggleEl.classList.add("is-dragging");
+      }
+      var r = toggleEl.getBoundingClientRect();
+      var c0 = r.left + r.width * 0.273, c1 = r.left + r.width * 0.727;
+      drag.frac = Math.max(0, Math.min(1, (e.clientX - c0) / (c1 - c0)));
+      showToggle(drag.frac * 8);
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      toggleEl.classList.remove("is-dragging");
+      if (!d.moved) return;
+      justDragged = true;
+      setTimeout(function () { justDragged = false; }, 0);
+      var want = d.frac >= 0.5 ? "return" : "oneway";
+      var radio = toggleEl.querySelector('input[value="' + want + '"]');
+      toggleTo = -1; // force the settle animation from wherever the knob was let go
+      if (radio.checked) syncToggle();
+      else { radio.checked = true; radio.dispatchEvent(new Event("input", { bubbles: true })); }
+    }
+    toggleEl.addEventListener("pointerup", endDrag);
+    toggleEl.addEventListener("pointercancel", endDrag);
+    toggleEl.addEventListener("click", function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+
   function render() {
-    var fuel = picked("fuel");
+    syncToggle();
+    var fuel = picked("fuel") || "Petrol";
     var electric = fuel === "Electric";
     var cc = ENGINE_SIZES[+$("fuelCc").value] || 1500;
     var style = picked("style");
     var trip = picked("trip");
     var extra = num("fuelExtra", 0, 500, 0);
     var people = Math.round(num("fuelPeople", 1, 8, 1));
-    var price = num("fuelPrice", 1, 1000, DEFAULT_PRICES[fuel]);
+    var price = num("fuelPrice", 1, 1000, DEFAULT_PRICES[fuel] || 226);
 
     $("fuelCcOut").textContent = engineLabel(cc) + (cc < 4500 ? " · " + cc.toLocaleString("en-KE") + " cc" : "");
     $("fuelExtraOut").textContent = extra + " km";
@@ -332,15 +491,16 @@ TOWNS.push(
     fillRange($("fuelExtra"));
 
     var a = state.from, b = state.to;
-    var ready = a && b && a !== b;
+    var ready = !!(a && b && a !== b && straightKm(a, b) > 0.05);
+    var key = ready ? pairKey(a, b) : "";
+    var byRoad = ready && state.road && state.road.key === key;
+    syncMap(a, b, byRoad ? state.road : null);
     $("fuelResult").classList.toggle("is-empty", !ready);
     if (!ready) {
       $("ansSub").textContent = !a || !b ? "Pick where you're going" : "Pick two different places";
       return;
     }
 
-    var key = routeKey(a, b);
-    var byRoad = state.road && state.road.key === key;
     var oneWay = byRoad ? state.road.km : straightKm(a, b) * ROAD_FACTOR;
     var km = oneWay * (trip === "return" ? 2 : 1) + extra;
     var r = estimate(km, cc, fuel, price, style);
@@ -378,8 +538,8 @@ TOWNS.push(
 
     // Ask the backend for the road distance once per pair.
     if (!byRoad) {
-      getRoadKm(a, b).then(function (res) {
-        if (res && state.from === a && state.to === b) { state.road = { key: key, km: res.km, minutes: res.minutes }; render(); }
+      getRoute(a, b).then(function (res) {
+        if (res && state.from === a && state.to === b) { state.road = { key: key, km: res.km, minutes: res.minutes, line: res.line }; render(); }
       });
     }
   }
@@ -391,13 +551,13 @@ TOWNS.push(
   }
 
   function loadPrice() {
-    var fuel = picked("fuel");
-    var town = state.from ? state.from.name : "";
+    var fuel = picked("fuel") || "Petrol";
+    var town = priceTown(state.from);
     var note = $("fuelPriceNote");
     if (!state.priceTouched) $("fuelPrice").value = DEFAULT_PRICES[fuel];
     note.textContent = "Typical price";
     getPrices(town).then(function (res) {
-      if (picked("fuel") !== fuel || (state.from ? state.from.name : "") !== town) return;
+      if ((picked("fuel") || "Petrol") !== fuel || priceTown(state.from) !== town) return;
       var live = res && res.prices[fuel];
       if (live && !state.priceTouched) $("fuelPrice").value = live;
       note.textContent = live
@@ -417,6 +577,59 @@ TOWNS.push(
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
 
+  // Custom dropdowns (Fuel, Driving): a button and a list; the value lives in a hidden input.
+  document.querySelectorAll("[data-dd]").forEach(function (dd) {
+    var hid = dd.querySelector('input[type="hidden"]');
+    var btn = dd.querySelector(".fuel-dd-btn");
+    var val = dd.querySelector(".fuel-dd-val");
+    var list = dd.querySelector(".fuel-dd-list");
+    var opts = Array.prototype.slice.call(list.querySelectorAll('[role="option"]'));
+    var active = 0;
+
+    function setActive(i) {
+      active = Math.max(0, Math.min(opts.length - 1, i));
+      opts.forEach(function (o, j) { o.classList.toggle("is-active", j === active); });
+      btn.setAttribute("aria-activedescendant", opts[active].id);
+      opts[active].scrollIntoView({ block: "nearest" });
+    }
+    function open() {
+      document.querySelectorAll("[data-dd].is-open").forEach(function (o) { if (o !== dd) o.dispatchEvent(new Event("dd-close")); });
+      dd.classList.add("is-open"); list.hidden = false; btn.setAttribute("aria-expanded", "true");
+      setActive(Math.max(0, opts.findIndex(function (o) { return o.dataset.value === hid.value; })));
+    }
+    function close() {
+      dd.classList.remove("is-open"); list.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.removeAttribute("aria-activedescendant");
+    }
+    function choose(o) {
+      var changed = hid.value !== o.dataset.value;
+      hid.value = o.dataset.value;
+      val.textContent = o.querySelector("span").firstChild.textContent;
+      opts.forEach(function (x) { x.setAttribute("aria-selected", x === o ? "true" : "false"); });
+      close();
+      if (changed) hid.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    dd.addEventListener("dd-close", close);
+    btn.addEventListener("click", function () { dd.classList.contains("is-open") ? close() : open(); });
+    opts.forEach(function (o) {
+      o.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      o.addEventListener("click", function () { choose(o); btn.focus(); });
+    });
+    btn.addEventListener("keydown", function (e) {
+      var isOpen = dd.classList.contains("is-open");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!isOpen) open(); else setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (isOpen) choose(opts[active]); else open();
+      } else if (e.key === "Escape" && isOpen) { e.preventDefault(); close(); }
+      else if (e.key === "Tab") close();
+    });
+    btn.addEventListener("blur", function () { setTimeout(function () { if (!dd.contains(document.activeElement)) close(); }, 0); });
+    document.addEventListener("click", function (e) { if (!dd.contains(e.target)) close(); });
+  });
+
   // People stepper
   form.querySelectorAll("[data-step]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -426,51 +639,99 @@ TOWNS.push(
     });
   });
 
-  // ─── Town pickers (combobox) ──────────────────────────────────────────────
+  // ─── Place pickers (combobox) ─────────────────────────────────────────────
+  // Known towns answer instantly; anything else is searched on OpenStreetMap.
+
+  var lastField = "to";
 
   function townPicker(which) {
     var input = $(which === "from" ? "fuelFrom" : "fuelTo");
     var list = $(which === "from" ? "fuelFromList" : "fuelToList");
-    var results = [], active = -1;
+    var results = [], active = -1, timer = 0, ctl = null, searching = false, searched = false, enterWaiting = false;
 
     function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
-    function show() {
-      results = searchPlaces(input.value, 6);
+    function note(text) {
+      var li = document.createElement("li");
+      li.className = "fuel-town-note";
+      li.setAttribute("role", "presentation");
+      li.textContent = text;
+      list.appendChild(li);
+    }
+    function paint() {
       list.innerHTML = "";
       results.forEach(function (p, i) {
         var li = document.createElement("li");
         li.id = input.id + "-opt-" + i;
         li.setAttribute("role", "option");
         li.className = "fuel-town-option";
-        li.textContent = p.name;
+        li.appendChild(document.createTextNode(p.name));
+        if (p.sub) { var sm = document.createElement("small"); sm.textContent = p.sub; li.appendChild(sm); }
         li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(p); });
         list.appendChild(li);
       });
-      list.hidden = results.length === 0;
+      if (searching) note("Searching places\u2026");
+      else if (searched && !results.length) note("No match yet. Add a town, or tap the map to drop a pin.");
+      list.hidden = !list.children.length;
       input.setAttribute("aria-expanded", results.length ? "true" : "false");
-      setActive(results.length ? 0 : -1);
+      setActive(results.length ? Math.min(Math.max(active, 0), results.length - 1) : -1);
+    }
+    function search(q) {
+      if (ctl) ctl.abort();
+      ctl = window.AbortController ? new AbortController() : null;
+      searching = true; searched = false;
+      paint();
+      remoteSearch(q, ctl ? ctl.signal : undefined).then(function (items) {
+        if (input.value.trim() !== q) return;
+        searching = false; searched = true;
+        var seen = results.slice();
+        (items || []).forEach(function (it) {
+          var dupe = seen.some(function (p) { return p.key === it.key && straightKm(p, it) < 25; });
+          if (!dupe && results.length < 8) results.push(it);
+        });
+        paint();
+        if (enterWaiting && results.length) { enterWaiting = false; choose(results[0]); }
+        else enterWaiting = false;
+      }, function () { /* aborted by a newer search */ });
+    }
+    function show() {
+      var q = input.value.trim();
+      clearTimeout(timer);
+      if (ctl) ctl.abort();
+      searching = false; searched = false; enterWaiting = false;
+      results = searchPlaces(q, 4);
+      active = 0;
+      paint();
+      if (q.length >= 3) timer = setTimeout(function () { search(q); }, 380);
     }
     function setActive(i) {
       active = i;
-      Array.prototype.forEach.call(list.children, function (li, j) { li.classList.toggle("is-active", j === i); li.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      Array.prototype.forEach.call(list.querySelectorAll(".fuel-town-option"), function (li, j) { li.classList.toggle("is-active", j === i); li.setAttribute("aria-selected", j === i ? "true" : "false"); });
       if (i >= 0) input.setAttribute("aria-activedescendant", input.id + "-opt-" + i);
       else input.removeAttribute("aria-activedescendant");
     }
     function choose(p) {
+      clearTimeout(timer);
+      if (ctl) ctl.abort();
+      searching = false;
       input.value = p.name;
       close();
       setPlace(which, p);
     }
 
     input.addEventListener("input", show);
-    input.addEventListener("focus", function () { input.select(); });
+    input.addEventListener("focus", function () { lastField = which; input.select(); });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" && results.length) { e.preventDefault(); setActive((active + 1) % results.length); }
       else if (e.key === "ArrowUp" && results.length) { e.preventDefault(); setActive((active - 1 + results.length) % results.length); }
-      else if (e.key === "Enter") { e.preventDefault(); if (!list.hidden && results[active]) choose(results[active]); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        if (!list.hidden && results[active]) choose(results[active]);
+        else if (searching || timer) { enterWaiting = true; clearTimeout(timer); timer = 0; if (!searching && input.value.trim().length >= 2) search(input.value.trim()); }
+      }
       else if (e.key === "Escape") close();
     });
     input.addEventListener("blur", function () {
+      clearTimeout(timer);
       close();
       var p = findPlace(input.value);
       if (p) setPlace(which, p);
@@ -496,6 +757,65 @@ TOWNS.push(
     loadPrice();
   });
 
+  // ─── The map (Leaflet + OpenStreetMap) ────────────────────────────────────
+
+  var map = null, mapLayer = null, mapSig = "";
+
+  function pinIcon(letter, cls) {
+    return L.divIcon({ className: "", html: '<span class="fuel-pin ' + cls + '">' + letter + "</span>", iconSize: [28, 28], iconAnchor: [14, 14] });
+  }
+
+  function dropPin(which, ll) {
+    var p = makePlace("Dropped pin", ll.lat, ll.lng, "");
+    setPlace(which, p);
+    reverseName(ll.lat, ll.lng).then(function (l) {
+      if (!l || !l.name || state[which] !== p) return;
+      p.name = l.name; p.sub = l.sub; p.key = norm(l.name);
+      pickers[which].set(p);
+      if (which === "from") loadPrice(); else render();
+    });
+  }
+
+  function initMap() {
+    var el = $("fuelMap");
+    if (!el || !window.L) { if (el) el.hidden = true; var h = document.querySelector(".fuel-map-hint"); if (h) h.hidden = true; return; }
+    var touch = !!(L.Browser && L.Browser.mobile);
+    map = L.map(el, { scrollWheelZoom: false, dragging: !touch, zoomSnap: 0.5 }).setView([-0.55, 37.4], 6);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    mapLayer = L.layerGroup().addTo(map);
+    map.on("click", function (e) {
+      var which = !state.from ? "from" : (!state.to ? "to" : lastField);
+      dropPin(which, e.latlng);
+    });
+  }
+
+  function syncMap(a, b, road) {
+    if (!map) return;
+    var sig = [a && a.lat, a && a.lng, b && b.lat, b && b.lng, road ? road.key : ""].join("|");
+    if (sig === mapSig) return;
+    var moved = mapSig.split("|").slice(0, 4).join("|") !== sig.split("|").slice(0, 4).join("|");
+    mapSig = sig;
+    mapLayer.clearLayers();
+    var pts = [];
+    [["from", a, "A", ""], ["to", b, "B", "fuel-pin--b"]].forEach(function (row) {
+      var p = row[1];
+      if (!p) return;
+      pts.push([p.lat, p.lng]);
+      var m = L.marker([p.lat, p.lng], { icon: pinIcon(row[2], row[3]), draggable: true, keyboard: false, title: row[0] === "from" ? "Start, drag to move" : "Destination, drag to move" }).addTo(mapLayer);
+      m.on("dragstart", function () { lastField = row[0]; });
+      m.on("dragend", function () { dropPin(row[0], m.getLatLng()); });
+    });
+    if (a && b) {
+      if (road && road.line) { L.polyline(road.line, { color: "#007ffa", weight: 5, opacity: 0.9, lineCap: "round", lineJoin: "round" }).addTo(mapLayer); pts = pts.concat(road.line); }
+      else L.polyline([[a.lat, a.lng], [b.lat, b.lng]], { color: "#007ffa", weight: 3, opacity: 0.6, dashArray: "6 8" }).addTo(mapLayer);
+    }
+    if (pts.length === 1) { if (moved) map.setView(pts[0], 10); }
+    else if (pts.length > 1 && (moved || road)) map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 13 });
+  }
+
   // Popular routes fill in the form.
   document.querySelectorAll("[data-route]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -511,46 +831,11 @@ TOWNS.push(
     });
   });
 
-  // ─── Hero art: the pump counts up while the gauge fills, then starts again ─
-
-  function heroArt() {
-    var needleEl = $("artNeedle"), arcEl = $("artArc"), kshEl = $("artKsh"), litresEl = $("artLitres");
-    if (!needleEl) return;
-    var LITRES = 45, PRICE = DEFAULT_PRICES.Petrol;
-    function draw(f) {
-      needleEl.setAttribute("transform", "rotate(" + (-90 + 180 * f) + " 430 300)");
-      arcEl.setAttribute("stroke-dashoffset", 100 - 100 * f);
-      kshEl.textContent = ksh(f * LITRES * PRICE);
-      litresEl.textContent = oneDp(f * LITRES);
-    }
-    if (reduceMotion) { draw(0.75); return; }
-    // fill for 4.2s, hold full for 1.6s, drop back over 0.8s
-    var FILL = 4200, HOLD = 1600, BACK = 800, CYCLE = FILL + HOLD + BACK, t0 = performance.now();
-    var art = $("fuelArt"), raf = 0;
-    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-    function frame() {
-      var t = (performance.now() - t0) % CYCLE, f;
-      if (t < FILL) f = ease(t / FILL);
-      else if (t < FILL + HOLD) f = 1;
-      else f = 1 - ease((t - FILL - HOLD) / BACK);
-      draw(f);
-      art.classList.toggle("is-filling", t < FILL);
-      raf = requestAnimationFrame(frame);
-    }
-    raf = requestAnimationFrame(frame);
-    // Only run while the art is on screen.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        cancelAnimationFrame(raf);
-        if (entries[0].isIntersecting) raf = requestAnimationFrame(frame);
-      }).observe(art);
-    }
-  }
-
   // ─── Start ────────────────────────────────────────────────────────────────
 
   pickers.from.set(state.from);
   pickers.to.set(state.to);
+  initMap();
 
   // The needle does an ignition sweep (E to F) when the gauge first shows,
   // then settles on the answer. The numbers don't wait for it.
@@ -569,7 +854,6 @@ TOWNS.push(
     }, 800);
   }
   loadPrice();
-  heroArt();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries, obs) {
       if (entries[0].isIntersecting) { obs.disconnect(); start(); }

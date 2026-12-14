@@ -1,8 +1,7 @@
 /* ==========================================================================
    Fuel calculator (fuel-calculator.html)
    Built on the site's own sections: host-page-hero, refer-block, refer-sum,
-   host-steps. One subject per section, flat backgrounds, hairline rows,
-   pill buttons. No cards, no shadows.
+   host-steps. The calculator sits in one white card; the rest stay flat.
    ========================================================================== */
 
 .fuel-page {
@@ -15,80 +14,69 @@
   --f-red: #ef4444;
 }
 
-/* --- hero art -------------------------------------------------------------- */
+/* --- hero art: the Blender illustration -------------------------------------- */
 
 .fuel-hero-art { justify-content: flex-end; }
 
 .fuel-art {
   display: block;
   width: 100%;
-  max-width: min(560px, 86vw);
+  max-width: min(760px, 100%);
   height: auto;
+  animation: fuel-art-float 7s ease-in-out infinite;
 }
 
 @media (min-width: 900px) {
-  .fuel-art { max-width: min(600px, 45vw); }
+  /* a wider art column and a bigger cap than the shared hero allows */
+  .fuel-hero .host-page-hero-container--split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; }
+  .fuel-art { max-width: min(900px, 60vw); }
 }
 
-.fuel-art-key {
-  font-family: "Manrope", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  fill: #8a8a92;
+@keyframes fuel-art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.fuel-art-key--ink { fill: var(--f-ink); letter-spacing: 0.02em; font-size: 11px; }
-
-.fuel-art-digits {
-  font-family: "Manrope", sans-serif;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  fill: var(--f-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.fuel-art-end {
-  font-family: "Manrope", sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  fill: var(--f-ink);
-}
-
-.fuel-art-drop { opacity: 0; transform: translate(0, 182px); }
-
-.fuel-art.is-filling .fuel-art-drop { animation: fuel-art-drip 0.9s ease-in infinite; }
-
-@keyframes fuel-art-drip {
-  0% { opacity: 0; transform: translate(0, 182px); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: translate(0, 214px); }
-}
-
-/* --- calculator ------------------------------------------------------------ */
+/* --- calculator: one white card on a soft section ------------------------------- */
 
 .fuel-calc {
-  padding: 4rem 0;
-  background: #ffffff;
+  padding: 3rem 0;
+  background: #f5f5f7;
 }
 
 @media (min-width: 900px) {
-  .fuel-calc { padding: 8rem 0; }
+  .fuel-calc { padding: 6rem 0; }
 }
+
+.fuel-card {
+  padding: 1.75rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid #e9eaef;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 28px 60px -28px rgba(10, 10, 10, 0.18);
+}
+
+@media (min-width: 700px) {
+  .fuel-card { padding: 2.5rem; border-radius: 28px; }
+}
+
+@media (min-width: 1000px) {
+  .fuel-card { padding: 3.5rem; }
+}
+
+.fuel-card-head .refer-block-intro { max-width: 40rem; }
 
 .fuel-calc-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 3rem;
-  margin-top: 3.5rem;
-  border-top: 1px solid var(--f-line);
+  gap: 2.5rem;
+  margin-top: 2.25rem;
 }
 
 @media (min-width: 1000px) {
   .fuel-calc-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 5rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 2.5rem;
     align-items: start;
   }
 
@@ -98,53 +86,58 @@
   }
 }
 
-/* each input is a row: key on the left, control on the right */
-.fuel-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.9rem;
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--f-line);
-}
+.fuel-form { display: grid; gap: 1.75rem; min-width: 0; }
 
-@media (min-width: 640px) {
-  .fuel-row {
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 2rem;
-    align-items: start;
-  }
-}
+.fuel-field { min-width: 0; }
 
-.fuel-row-key {
-  padding-top: 0.55rem;
-  font-size: 1rem;
+.fuel-label {
+  display: block;
+  margin: 0 0 0.55rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   color: var(--f-ink);
 }
 
-.fuel-row-body { display: grid; gap: 1rem; min-width: 0; }
+.fuel-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+@media (min-width: 560px) {
+  .fuel-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
 
 .fuel-row-body--inline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.25rem;
+  gap: 0.6rem 1rem;
 }
 
 .fuel-hint {
-  margin: 0;
-  font-size: 0.875rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--f-muted);
 }
 
+.fuel-row-body--inline .fuel-hint { margin: 0; }
+
 /* route: From, swap, To */
 .fuel-route {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
   align-items: end;
-  gap: 0.5rem;
+  gap: 0.35rem;
+}
+
+@media (max-width: 520px) {
+  .fuel-route { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .fuel-swap { justify-self: center; height: 36px; }
+  .fuel-swap svg { transform: none; }
+  .fuel-swap.is-spun svg { transform: rotate(180deg); }
 }
 
 .fuel-town { position: relative; min-width: 0; }
@@ -156,22 +149,32 @@
   color: var(--f-muted);
 }
 
-.fuel-town-input {
+.fuel-town-input,
+.fuel-input {
   width: 100%;
-  height: 48px;
+  height: 50px;
   box-sizing: border-box;
-  padding: 0 0.9rem;
-  border: 1px solid var(--f-line);
-  border-radius: 0;
-  background: #ffffff;
+  padding: 0 0.95rem;
+  border: 1px solid #dcdee5;
+  border-radius: 12px;
+  background-color: #ffffff;
   font: inherit;
   font-size: 1rem;
   font-weight: 500;
   color: var(--f-ink);
-  transition: border-color 0.2s ease;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fuel-town-input:focus { border-color: var(--f-ink); }
+.fuel-town-input:hover,
+.fuel-input:hover { border-color: #b9bcc7; }
+
+.fuel-town-input:focus,
+.fuel-input:focus {
+  border-color: var(--f-blue);
+  box-shadow: 0 0 0 3px rgba(0, 127, 250, 0.16);
+}
+
 .fuel-town-input::placeholder { color: #a1a1aa; font-weight: 400; }
 
 .fuel-town-list {
@@ -180,27 +183,46 @@
   top: 100%;
   left: 0;
   right: 0;
-  margin: -1px 0 0;
-  padding: 0;
+  margin: 6px 0 0;
+  padding: 6px;
   list-style: none;
   background: #ffffff;
-  border: 1px solid var(--f-ink);
+  border: 1px solid #dcdee5;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgba(10, 10, 10, 0.25);
+  max-height: 320px;
+  overflow-y: auto;
 }
 
 .fuel-town-option {
-  padding: 0.7rem 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
   font-weight: 500;
   color: var(--f-ink);
   cursor: pointer;
 }
 
-.fuel-town-option + .fuel-town-option { border-top: 1px solid var(--f-soft); }
+.fuel-town-option small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--f-muted);
+}
+
 .fuel-town-option.is-active,
-.fuel-town-option:hover { background: #f5f5f7; }
+.fuel-town-option:hover { background: #f1f3f8; }
+
+.fuel-town-note {
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--f-muted);
+}
 
 .fuel-swap {
-  width: 40px;
-  height: 48px;
+  width: 36px;
+  height: 50px;
   display: grid;
   place-items: center;
   border: 0;
@@ -224,16 +246,32 @@
 .fuel-swap:hover { color: var(--f-blue); }
 .fuel-swap.is-spun svg { transform: rotate(270deg); }
 
-/* choices: outlined pills, the chosen one filled, like the site's buttons */
-.fuel-choice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* one way / return: a Blender-rendered toggle. The knob is a sprite of 9 frames,
+   played by fuel.js; the labels stay real text on top. */
+.fuel-field--center { display: flex; flex-direction: column; align-items: center; }
+.fuel-field--center .fuel-label { text-align: center; }
+
+.fuel-toggle {
+  --frame: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 21rem;
+  aspect-ratio: 672 / 160;
+  padding: 0 5.4%;
+  background: url("/assets/fuel-toggle.webp") 0 calc(var(--frame) * 12.5%) / 100% 900% no-repeat;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
 }
 
-.fuel-choice label { position: relative; cursor: pointer; }
+.fuel-toggle.is-dragging, .fuel-toggle.is-dragging * { cursor: grabbing; }
 
-.fuel-choice input {
+.fuel-toggle label { position: relative; display: grid; cursor: pointer; }
+
+.fuel-toggle input {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -241,35 +279,171 @@
   cursor: pointer;
 }
 
-.fuel-choice span {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
-  border: 1px solid var(--f-line);
-  border-radius: 2rem;
+.fuel-toggle span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--f-muted);
+  transition: color 0.25s ease;
+}
+
+.fuel-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fuel-toggle input:checked + span { color: var(--f-ink); }
+.fuel-toggle input:checked + span svg { color: var(--f-blue); }
+.fuel-toggle input:focus-visible + span { outline: 2px solid var(--f-blue); outline-offset: 2px; border-radius: 999px; }
+
+/* custom dropdowns */
+.fuel-dd { position: relative; }
+
+.fuel-dd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  padding: 0 0.85rem 0 0.95rem;
+  border: 1px solid #dcdee5;
+  border-radius: 12px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--f-ink);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fuel-choice label:hover span { border-color: var(--f-ink); }
+.fuel-dd-btn:hover { border-color: #b9bcc7; }
+.fuel-dd-btn:focus-visible,
+.fuel-dd.is-open .fuel-dd-btn { border-color: var(--f-blue); box-shadow: 0 0 0 3px rgba(0, 127, 250, 0.16); }
 
-.fuel-choice input:checked + span {
+.fuel-dd-chev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.fuel-dd.is-open .fuel-dd-chev { transform: rotate(180deg); }
+
+.fuel-dd-list {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 6px 0 0;
+  padding: 6px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #dcdee5;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgba(10, 10, 10, 0.25);
+}
+
+.fuel-dd-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 9px;
+  font-weight: 500;
+  color: var(--f-ink);
+  cursor: pointer;
+}
+
+.fuel-dd-list small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--f-muted);
+}
+
+.fuel-dd-list li.is-active { background: #f1f3f8; }
+
+.fuel-dd-tick {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--f-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.fuel-dd-list li[aria-selected="true"] .fuel-dd-tick { opacity: 1; }
+
+/* the map */
+.fuel-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: 250px;
+  border: 1px solid #dcdee5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #eef0f4;
+}
+
+@media (min-width: 700px) {
+  .fuel-map { height: 310px; }
+}
+
+.fuel-map .leaflet-control-attribution { font-size: 10px; }
+
+.fuel-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
   background: var(--f-ink);
-  border-color: var(--f-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  font: 700 12px "Manrope", sans-serif;
   color: #ffffff;
+  cursor: grab;
 }
 
-.fuel-choice input:focus-visible + span { outline: 2px solid var(--f-blue); outline-offset: 2px; }
+.fuel-pin--b { background: var(--f-blue); }
 
 /* sliders: a thin line that fills up to a solid thumb */
 .fuel-slider-head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
+  margin-bottom: 0.35rem;
   font-size: 0.9375rem;
   color: var(--f-text);
 }
+
+.fuel-slider-head .fuel-label { margin: 0; }
 
 .fuel-slider-head output {
   font-weight: 600;
@@ -290,53 +464,56 @@
 }
 
 .fuel-range::-webkit-slider-runnable-track {
-  height: 2px;
-  background: linear-gradient(to right, var(--f-ink) var(--fill), var(--f-line) var(--fill));
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--f-ink) var(--fill), #dcdee5 var(--fill));
 }
 
-.fuel-range::-moz-range-track { height: 2px; background: var(--f-line); }
-.fuel-range::-moz-range-progress { height: 2px; background: var(--f-ink); }
+.fuel-range::-moz-range-track { height: 3px; border-radius: 2px; background: #dcdee5; }
+.fuel-range::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--f-ink); }
 
 .fuel-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -8px;
-  border: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: -8.5px;
+  border: 3px solid #ffffff;
   border-radius: 50%;
   background: var(--f-ink);
+  box-shadow: 0 1px 4px rgba(10, 10, 10, 0.35);
   transition: transform 0.15s ease;
 }
 
 .fuel-range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ffffff;
   border-radius: 50%;
   background: var(--f-ink);
+  box-shadow: 0 1px 4px rgba(10, 10, 10, 0.35);
 }
 
-.fuel-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.fuel-range:active::-webkit-slider-thumb { transform: scale(1.12); }
 .fuel-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--f-blue); outline-offset: 3px; }
 
-/* scale labels sit under their stops: thumb centres run 9px in from each end */
+/* scale labels sit under their stops: thumb centres run 10px in from each end */
 .fuel-range-scale {
   position: relative;
   height: 1.1rem;
-  margin-top: -0.5rem;
+  margin-top: -0.25rem;
   font-size: 0.8125rem;
   color: var(--f-muted);
 }
 
 .fuel-range-scale span {
   position: absolute;
-  left: calc(9px + (100% - 18px) * var(--at));
+  left: calc(10px + (100% - 20px) * var(--at));
   transform: translateX(-50%);
   white-space: nowrap;
 }
 
-.fuel-range-scale span:first-child { transform: translateX(-9px); }
-.fuel-range-scale span:last-child { transform: translateX(calc(-100% + 9px)); }
+.fuel-range-scale span:first-child { transform: translateX(-10px); }
+.fuel-range-scale span:last-child { transform: translateX(calc(-100% + 10px)); }
 
 /* price and people */
 .fuel-input-wrap {
@@ -347,24 +524,11 @@
   color: var(--f-text);
 }
 
-.fuel-input {
-  width: 120px;
-  height: 48px;
-  box-sizing: border-box;
-  padding: 0 0.9rem;
-  border: 1px solid var(--f-line);
-  border-radius: 0;
-  background: #ffffff;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--f-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.fuel-input:focus { border-color: var(--f-ink); }
+.fuel-input { width: 112px; flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .fuel-price-note {
+  display: block;
+  margin-top: 0.5rem;
   font-size: 0.8125rem;
   color: var(--f-muted);
 }
@@ -377,6 +541,7 @@
   width: 6px;
   height: 6px;
   margin-right: 6px;
+  border-radius: 50%;
   background: #22c55e;
   vertical-align: 1px;
 }
@@ -384,8 +549,10 @@
 .fuel-stepper {
   display: grid;
   grid-template-columns: 44px 52px 44px;
-  height: 48px;
-  border: 1px solid var(--f-line);
+  height: 50px;
+  border: 1px solid #dcdee5;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .fuel-stepper button {
@@ -397,13 +564,13 @@
   cursor: pointer;
 }
 
-.fuel-stepper button:hover { color: var(--f-blue); }
+.fuel-stepper button:hover { color: var(--f-blue); background: #f5f6fa; }
 
 .fuel-stepper input {
   width: 100%;
   border: 0;
-  border-left: 1px solid var(--f-line);
-  border-right: 1px solid var(--f-line);
+  border-left: 1px solid #dcdee5;
+  border-right: 1px solid #dcdee5;
   background: none;
   text-align: center;
   font: inherit;
@@ -417,7 +584,25 @@
 
 /* --- the answer ------------------------------------------------------------ */
 
-.fuel-answer { padding-top: 1.75rem; }
+.fuel-answer {
+  padding: 0.5rem 0 0;
+}
+
+.fuel-answer-art {
+  float: right;
+  width: 84px;
+  margin: -0.25rem 0 0.5rem 1rem;
+}
+
+.fuel-answer-art img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 700px) {
+  .fuel-answer-art { width: 112px; }
+}
+
+@media (min-width: 1000px) {
+  .fuel-answer { padding: 0 0 0 2.5rem; border-left: 1px solid #ececf1; }
+}
 
 .fuel-answer-label {
   margin: 0 0 0.75rem;
@@ -457,6 +642,7 @@
 
 /* gauge */
 .fuel-gauge {
+  clear: both;
   display: grid;
   grid-template-columns: 170px minmax(0, 1fr);
   align-items: center;
@@ -677,6 +863,7 @@
 .fuel-faq .refer-stack-body { margin-top: 1rem; max-width: 44rem; }
 
 @media (prefers-reduced-motion: reduce) {
+  .fuel-art { animation: none; }
   .fuel-gauge-needle,
   .fuel-gauge-arc { transition: none; }
 }
