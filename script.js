@@ -505,6 +505,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Question lists built on <details> (airport transfers, fuel calculator): opening one closes the rest
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".refer-stack").forEach((stack) => {
+    const items = stack.querySelectorAll("details.refer-stack-item");
+    items.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  });
+});
+
 // Help page: toggle Renters / Car host
 (function () {
   const toggleBtns = document.querySelectorAll(".help-toggle-btn");
