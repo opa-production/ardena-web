@@ -656,7 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
         showMessage(
           err && err.message
             ? err.message
-            : "Something went wrong. Please try again or email support@ardena.co.ke.",
+            : "Something went wrong. Please try again or email info@ardena.co.ke.",
           "error",
         );
         if (submitBtn) {
