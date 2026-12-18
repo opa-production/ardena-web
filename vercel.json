@@ -44,6 +44,8 @@
     { "source": "/refer/", "destination": "/refer.html" },
     { "source": "/affiliate", "destination": "/affiliate.html" },
     { "source": "/affiliate/", "destination": "/affiliate.html" },
+    { "source": "/airport-transfer", "destination": "/airport-transfer.html" },
+    { "source": "/airport-transfer/", "destination": "/airport-transfer.html" },
     { "source": "/fuel-calculator", "destination": "/fuel-calculator.html" },
     { "source": "/fuel-calculator/", "destination": "/fuel-calculator.html" },
     { "source": "/newsroom", "destination": "/newsroom.html" },

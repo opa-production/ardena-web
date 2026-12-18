@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ardena.co.ke/airport-transfer</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ardena.co.ke/fuel-calculator</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>

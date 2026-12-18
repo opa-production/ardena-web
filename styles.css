@@ -5915,9 +5915,27 @@ body {
   color: #0f172a;
 }
 
-/* Location page – same hero layout as insurance; hero photo */
-.location-hero.insurance-hero {
-  background-image: url("/assets/locationnn.jpg");
+/* Location page: a plain, minimal hero with no photo */
+.location-hero-min.host-page-hero {
+  min-height: 0;
+  padding-top: 9.5rem;
+  padding-bottom: 4.5rem;
+  background: #ffffff;
+}
+
+.location-hero-min .host-page-title {
+  margin-bottom: 1rem;
+}
+
+.location-hero-min .host-page-subtitle {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .location-hero-min.host-page-hero {
+    padding-top: 7.5rem;
+    padding-bottom: 3rem;
+  }
 }
 
 /* City SEO pages – same hero as location page; background matches location cards */

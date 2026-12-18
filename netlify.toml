@@ -125,6 +125,16 @@
   status = 200
 
 [[redirects]]
+  from = "/airport-transfer"
+  to = "/airport-transfer.html"
+  status = 200
+
+[[redirects]]
+  from = "/airport-transfer/"
+  to = "/airport-transfer.html"
+  status = 200
+
+[[redirects]]
   from = "/fuel-calculator"
   to = "/fuel-calculator.html"
   status = 200
