@@ -125,6 +125,31 @@
   status = 200
 
 [[redirects]]
+  from = "/host-tools"
+  to = "/host-tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/host-tools/"
+  to = "/host-tools.html"
+  status = 200
+
+[[redirects]]
+  from = "/host-tools/carculator"
+  to = "/host-tools-carculator.html"
+  status = 200
+
+[[redirects]]
+  from = "/host-tools/photo-shoot"
+  to = "/host-tools-photo-shoot.html"
+  status = 200
+
+[[redirects]]
+  from = "/host-tools/insurance"
+  to = "/host-tools-insurance.html"
+  status = 200
+
+[[redirects]]
   from = "/airport-transfer"
   to = "/airport-transfer.html"
   status = 200

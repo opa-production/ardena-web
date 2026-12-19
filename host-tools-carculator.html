@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Work out what your car could earn on ardena. Pick your car and city for a monthly estimate, after the service fee.">
+    <meta name="author" content="ardena">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ardena.co.ke/host-tools/carculator">
+    <meta property="og:title" content="Carculator: what could your car earn? | ardena">
+    <meta property="og:description" content="Pick your car and city for a monthly earnings estimate.">
+    <meta property="og:image" content="https://ardena.co.ke/assets/icon-512.png">
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://ardena.co.ke/host-tools/carculator">
+    <meta property="twitter:title" content="Carculator: what could your car earn? | ardena">
+    <meta property="twitter:description" content="Pick your car and city for a monthly earnings estimate.">
+    <meta property="twitter:image" content="https://ardena.co.ke/assets/icon-512.png">
+    <title>Carculator: what could your car earn? | ardena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=63">
+    <link rel="stylesheet" href="/host-tools.css?v=2">
+    <link rel="canonical" href="https://ardena.co.ke/host-tools/carculator">
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ardena.co.ke/" },
+          { "@type": "ListItem", "position": 2, "name": "Host tools", "item": "https://ardena.co.ke/host-tools" },
+          { "@type": "ListItem", "position": 3, "name": "Carculator", "item": "https://ardena.co.ke/host-tools/carculator" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+          { "@type": "Question", "name": "How is the estimate worked out?", "acceptedAnswer": { "@type": "Answer", "text": "We take the typical daily rate for your kind of car, adjust it for the car’s age and your city, and multiply it by the days you expect it to be booked each month. Then we take off ardena’s service fee. When enough similar cars are live on ardena, we use their real daily rates instead." } },
+          { "@type": "Question", "name": "Is it a promise?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is an estimate to help you decide. Real earnings depend on your price, your photos, your calendar, how quickly you reply and demand where you are." } },
+          { "@type": "Question", "name": "What is the service fee?", "acceptedAnswer": { "@type": "Answer", "text": "ardena takes a service fee on each completed booking. It covers verification, support and payment processing. The carculator shows the fee that applies." } },
+          { "@type": "Question", "name": "Does it include fuel, cleaning or insurance?", "acceptedAnswer": { "@type": "Answer", "text": "No. The estimate is what you earn after ardena’s fee, before your own costs such as cleaning, servicing, insurance and a tracker." } },
+          { "@type": "Question", "name": "How many days a month will my car be booked?", "acceptedAnswer": { "@type": "Answer", "text": "It varies a lot. Slide the days to see how your earnings change. A well photographed car with a flexible calendar tends to be booked more often." } }
+      ]
+    }
+    </script>
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <a href="/" class="nav-brand-link">
+                    <img src="/assets/ardena.png" alt="ardena" class="nav-logo">
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/host" class="nav-link">Host</a></li>
+                <li><a href="/drive" class="nav-link">Drive</a></li>
+                <li><a href="/airport-transfer" class="nav-link">Airport transfers</a></li>
+                <li><a href="/partnerships" class="nav-link">Partners</a></li>
+                <li><a href="/location" class="nav-link">Location</a></li>
+                <li class="nav-item-has-dropdown nav-menu-item--desktop-only">
+                    <span class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Resources</span>
+                    <div class="nav-dropdown-panel" aria-hidden="true">
+                        <div class="nav-dropdown-inner">
+                            <div class="nav-dropdown-grid">
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Company</span>
+                                    <a href="/about" class="nav-dropdown-link">About us<span class="nav-dropdown-desc">Who we are</span></a>
+                                    <a href="/teams" class="nav-dropdown-link">Team<span class="nav-dropdown-desc">Meet the team</span></a>
+                                    <a href="/careers" class="nav-dropdown-link">Careers<span class="nav-dropdown-desc">Open positions</span></a>
+                                    <a href="/applications" class="nav-dropdown-link">Applications<span class="nav-dropdown-desc">Download our apps</span></a>
+                                    <a href="/refer" class="nav-dropdown-link">Refer &amp; earn<span class="nav-dropdown-desc">Earn up to KSh 3,500</span></a>
+                                    <a href="/fuel-calculator" class="nav-dropdown-link">Fuel calculator<span class="nav-dropdown-desc">What a trip costs in fuel</span></a>
+                                    <a href="/host-tools" class="nav-dropdown-link">Host tools<span class="nav-dropdown-desc">Earnings, photos, cover</span></a>
+                                </div>
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Support</span>
+                                    <a href="/help" class="nav-dropdown-link">Help<span class="nav-dropdown-desc">FAQs & support</span></a>
+                                    <a href="/help" class="nav-dropdown-link">Contact<span class="nav-dropdown-desc">Get in touch</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item-has-dropdown nav-menu-item--desktop-only">
+                    <span class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Legal</span>
+                    <div class="nav-dropdown-panel" aria-hidden="true">
+                        <div class="nav-dropdown-inner">
+                            <div class="nav-dropdown-grid">
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Legal</span>
+                                    <a href="/terms" class="nav-dropdown-link">Terms & conditions<span class="nav-dropdown-desc">Usage terms</span></a>
+                                    <a href="/privacy" class="nav-dropdown-link">Privacy policy<span class="nav-dropdown-desc">Your data</span></a>
+                                    <a href="/legal" class="nav-dropdown-link">Legal<span class="nav-dropdown-desc">Legal information</span></a>
+                                </div>
+                                <div class="nav-dropdown-col">
+                                    <span class="nav-dropdown-heading">Legal</span>
+                                    <a href="/insurance" class="nav-dropdown-link">Insurance & protection<span class="nav-dropdown-desc">Coverage details</span></a>
+                                    <a href="/delete-account" class="nav-dropdown-link">Delete account & data<span class="nav-dropdown-desc">Account removal</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-menu-item--mobile-only"><a href="/about" class="nav-link">About</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/teams" class="nav-link">Team</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/help" class="nav-link">Help</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/careers" class="nav-link">Careers</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/refer" class="nav-link">Refer &amp; earn</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/fuel-calculator" class="nav-link">Fuel calculator</a></li>
+                <li class="nav-menu-item--mobile-only"><a href="/host-tools" class="nav-link">Host tools</a></li>
+            </ul>
+            <div class="nav-end">
+                <a href="/help" class="nav-contact-link nav-menu-item--desktop-only">Contact us</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="ht-page">
+        <section class="host-page-hero ht-hero">
+            <div class="container host-page-hero-container host-page-hero-container--split">
+                <div class="host-page-hero-copy">
+                    <h1 class="host-page-title">What could your car<br>earn on ardena?</h1>
+                    <p class="host-page-subtitle">Pick your car and your city. The carculator estimates your monthly earnings after ardena’s service fee, and you can change every number.</p>
+                    <div class="host-page-hero-actions">
+                        <a href="#carculator" class="host-page-cta"><span>Work out my earnings</span></a>
+                        <a href="#how" class="host-page-cta host-page-cta--ghost"><span>How it works</span></a>
+                    </div>
+                </div>
+                <div class="host-page-hero-art ht-hero-art">
+                    <img src="/assets/host-tools/calc.webp" alt="A 3D illustration of a blue car beside a calculator and a stack of coins." class="ht-art" width="1100" height="709" fetchpriority="high" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <section class="ht-calc" id="carculator" aria-labelledby="ht-calc-title">
+            <div class="container">
+                <div class="ht-calc-card">
+                    <div class="ht-calc-inputs">
+                        <h2 id="ht-calc-title" class="ht-calc-heading">Your car</h2>
+                        <div class="ht-calc-grid">
+                            <div class="tracker-field"><label for="cc-make">Make</label><select id="cc-make"></select></div>
+                            <div class="tracker-field"><label for="cc-model">Model</label><select id="cc-model"></select></div>
+                            <div class="tracker-field"><label for="cc-year">Year</label><select id="cc-year"></select></div>
+                            <div class="tracker-field"><label for="cc-city">City</label><select id="cc-city"></select></div>
+                            <div class="tracker-field tracker-field--full"><label for="cc-rate">Daily rate (KSh) <span class="tracker-optional">We suggest one, change it if you like</span></label><input type="number" id="cc-rate" min="500" step="50" inputmode="numeric" placeholder="Choose your car to see a suggestion"></div>
+                        </div>
+                        <div class="ht-range-row">
+                            <div class="ht-range-head"><label for="cc-days">Days booked</label><span class="ht-range-value" id="cc-days-value">14 days a month</span></div>
+                            <input type="range" id="cc-days" class="ht-range" min="1" max="30" step="1" value="14" aria-describedby="cc-days-hint">
+                            <div class="ht-range-scale" id="cc-days-hint"><span>Quiet month</span><span>Always booked</span></div>
+                        </div>
+                    </div>
+                    <div class="ht-calc-result" aria-live="polite">
+                        <p class="ht-result-label">You could earn about</p>
+                        <p class="ht-result-amount" id="cc-amount">KSh 0</p>
+                        <p class="ht-result-range" id="cc-range">Choose your car to see an estimate</p>
+                        <div class="ht-bar" aria-hidden="true"><div class="ht-bar-keep" id="cc-bar" style="width:0%"></div></div>
+                        <ul class="ht-result-rows">
+                            <li><span>Booked earnings</span><strong id="cc-gross">KSh 0</strong></li>
+                            <li><span id="cc-fee-label">ardena service fee</span><strong id="cc-fee">KSh 0</strong></li>
+                            <li><span>You keep each month</span><strong id="cc-keep">KSh 0</strong></li>
+                            <li><span>Over a year</span><strong id="cc-year12">KSh 0</strong></li>
+                        </ul>
+                        <p class="ht-result-note" id="cc-basis"></p>
+                        <p class="ht-result-note">An estimate, not a guarantee. It is before your own costs such as cleaning, servicing and insurance.</p>
+                        <a href="/host" class="host-page-cta ht-result-cta"><span>List my car</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="host-steps-section" style="background:#f5f5f7" id="how">
+            <div class="container">
+                <div class="host-steps-inner">
+                    <div class="host-steps-intro">
+                        <p class="host-steps-label">How it works</p>
+                        <h2 class="host-steps-heading">How the carculator thinks</h2>
+                        <p class="host-steps-tagline">Three inputs and nothing hidden.</p>
+                    </div>
+                    <div class="host-steps-list">
+                        <div class="host-step-item">
+                            <span class="host-step-marker">01</span>
+                            <div class="host-step-content">
+                                <h3>The kind of car</h3>
+                                <p>Every make and model sits in a group with a typical daily rate, from small economy cars to large SUVs and luxury cars.</p>
+                            </div>
+                        </div>
+                        <div class="host-step-item">
+                            <span class="host-step-marker">02</span>
+                            <div class="host-step-content">
+                                <h3>Age and city</h3>
+                                <p>Newer cars earn a little more and older ones a little less. Nairobi and Mombasa tend to be busier than smaller towns.</p>
+                            </div>
+                        </div>
+                        <div class="host-step-item">
+                            <span class="host-step-marker">03</span>
+                            <div class="host-step-content">
+                                <h3>Real listings, when we have them</h3>
+                                <p>When enough similar cars are live on ardena, we use their real daily rates and how often they are booked, and say so under your result.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ht-app" aria-labelledby="ht-next-title">
+            <div class="container">
+                <div class="refer-block">
+                    <h2 id="ht-next-title" class="refer-block-title">Make the number bigger</h2>
+                    <p class="refer-block-intro">Earnings follow how well a car is presented and protected. These host tools help.</p>
+                    <div class="ht-grid">
+                    <a href="/host-tools/photo-shoot" class="ht-card">
+                        <div class="ht-card-media"><img src="/assets/host-tools/photo.webp" alt="A 3D illustration of a blue car with a camera and a studio light." class="ht-card-img" width="1100" height="709" loading="lazy" decoding="async"></div>
+                        <div class="ht-card-body">
+                            <span class="ht-card-tag">Request</span>
+                            <h3 class="ht-card-title">Professional photo shoot</h3>
+                            <p class="ht-card-text">Better photos get more bookings. We arrange a professional shoot of your car, ready for your listing.</p>
+                            <span class="ht-card-cta">Request a shoot</span>
+                        </div>
+                    </a>
+                    <a href="/car-tracker" class="ht-card">
+                        <div class="ht-card-media"><img src="/assets/host-tools/track.webp" alt="A 3D illustration of a blue car with a location pin, signal rings and a tracking device." class="ht-card-img" width="1100" height="709" loading="lazy" decoding="async"></div>
+                        <div class="ht-card-body">
+                            <span class="ht-card-tag">From KSh 7,999</span>
+                            <h3 class="ht-card-title">Car tracker</h3>
+                            <p class="ht-card-text">Know where your car is on every trip. A GPS tracker fitted anywhere in Kenya, installation included, through Cedoo Auto Solutions.</p>
+                            <span class="ht-card-cta">See trackers</span>
+                        </div>
+                    </a>
+                    <a href="/airport-transfer" class="ht-card">
+                        <div class="ht-card-media"><img src="/assets/airport-transfer-still.webp" alt="A 3D illustration of a blue car on a round stage with a location pin and a plane overhead." class="ht-card-img" width="800" height="488" loading="lazy" decoding="async"></div>
+                        <div class="ht-card-body">
+                            <span class="ht-card-tag">New</span>
+                            <h3 class="ht-card-title">Airport transfers</h3>
+                            <p class="ht-card-text">Take airport jobs in your own car. Fixed prices, flight tracking and approved hosts only.</p>
+                            <span class="ht-card-cta">See how to apply</span>
+                        </div>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ht-cta" aria-labelledby="ht-cta-title">
+            <div class="container">
+                <div class="refer-block ht-cta-inner">
+                    <div>
+                        <h2 id="ht-cta-title" class="refer-block-title">Turn the estimate into income</h2>
+                        <p class="refer-block-intro">Download the ardena app, list your car and start earning.</p>
+                    </div>
+                    <div class="host-page-hero-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.ardena.client" class="host-store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get ardena on Google Play">
+                            <img src="/assets/play.png" alt="" class="host-store-badge-img" width="180" height="54" decoding="async" loading="lazy">
+                        </a>
+                        <a href="https://apps.apple.com/app/ardena/id6772513965" class="host-store-badge host-store-badge--appstore" target="_blank" rel="noopener noreferrer" aria-label="Download ardena on the App Store">
+                            <img src="/assets/appstore.png" alt="" class="host-store-badge-img" width="180" height="54" decoding="async" loading="lazy">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="refer-code-section" aria-labelledby="ht-faq-title">
+            <div class="container">
+                <div class="refer-block">
+                    <h2 id="ht-faq-title" class="refer-block-title">Questions</h2>
+                    <p class="refer-block-intro">Anything else? WhatsApp us on +254 707 856 829 or email <a href="mailto:info@ardena.co.ke">info@ardena.co.ke</a>.</p>
+                    <div class="refer-stack ht-faq">
+                        <details class="refer-stack-item" open>
+                            <summary class="refer-stack-key"><h3>How is the estimate worked out?</h3></summary>
+                            <div class="refer-stack-body"><p>We take the typical daily rate for your kind of car, adjust it for the car’s age and your city, and multiply it by the days you expect it to be booked each month. Then we take off ardena’s service fee. When enough similar cars are live on ardena, we use their real daily rates instead.</p></div>
+                        </details>
+                        <details class="refer-stack-item">
+                            <summary class="refer-stack-key"><h3>Is it a promise?</h3></summary>
+                            <div class="refer-stack-body"><p>No. It is an estimate to help you decide. Real earnings depend on your price, your photos, your calendar, how quickly you reply and demand where you are.</p></div>
+                        </details>
+                        <details class="refer-stack-item">
+                            <summary class="refer-stack-key"><h3>What is the service fee?</h3></summary>
+                            <div class="refer-stack-body"><p>ardena takes a service fee on each completed booking. It covers verification, support and payment processing. The carculator shows the fee that applies.</p></div>
+                        </details>
+                        <details class="refer-stack-item">
+                            <summary class="refer-stack-key"><h3>Does it include fuel, cleaning or insurance?</h3></summary>
+                            <div class="refer-stack-body"><p>No. The estimate is what you earn after ardena’s fee, before your own costs such as cleaning, servicing, insurance and a tracker.</p></div>
+                        </details>
+                        <details class="refer-stack-item">
+                            <summary class="refer-stack-key"><h3>How many days a month will my car be booked?</h3></summary>
+                            <div class="refer-stack-body"><p>It varies a lot. Slide the days to see how your earnings change. A well photographed car with a flexible calendar tends to be booked more often.</p></div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-wrapper">
+            <div class="footer-top">
+                    <a href="/" class="footer-brand">
+                        <img src="/assets/ardena.png" alt="ardena" class="footer-logo">
+                    </a>
+                    <p class="footer-tagline">Trusted car rental in Kenya. Connecting verified owners and renters.</p>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-main">
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Company</h4>
+                        <ul class="footer-links">
+                        <li><a href="/about">About us</a></li>
+                        <li><a href="/teams">Team</a></li>
+                        <li><a href="/newsroom">Newsroom</a></li>
+                        <li><a href="/applications">Applications</a></li>
+
+                        <li><a href="https://business.ardena.co.ke" target="_blank" rel="noopener noreferrer">Ardena Business</a></li>
+                        <li><a href="https://brandfetch.com/ardena.co.ke" target="_blank" rel="noopener noreferrer">Brand Kit</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Navigation</h4>
+                        <ul class="footer-links">
+                            <li><a href="/">Home</a></li>
+                            <li><a href="https://booking.ardena.co.ke" target="_blank" rel="noopener noreferrer">Book now</a></li>
+                            <li><a href="/host">Host</a></li>
+                            <li><a href="/car-tracker">Car trackers</a></li>
+                            <li><a href="/help">Help</a></li>
+                            <li><a href="https://status.ardena.co.ke">Status</a></li>
+                            <li><a href="/refer">Refer &amp; earn</a></li>
+                            <li><a href="/affiliate">Affiliates</a></li>
+                            <li><a href="/fuel-calculator">Fuel calculator</a></li>
+                            <li><a href="/host-tools">Host tools</a></li>
+                            <li><a href="/host-tools/carculator">Carculator</a></li>
+                            <li><a href="/airport-transfer">Airport transfers</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Locations</h4>
+                        <ul class="footer-links">
+                            <li><a href="/car-rental-nairobi">Nairobi</a></li>
+                            <li><a href="/car-rental-mombasa">Mombasa</a></li>
+                            <li><a href="/car-rental-kisumu">Kisumu</a></li>
+                            <li><a href="/car-rental-nakuru">Nakuru</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">Contact</h4>
+                        <ul class="footer-contact">
+                            <li><a href="mailto:info@ardena.co.ke"><span class="footer-contact-icon" aria-hidden="true">✉</span> info@ardena.co.ke</a></li>
+                            <li><span class="footer-contact-icon" aria-hidden="true">☎</span> +254 707 856 829</li>
+                            <li><a href="tel:+254180711727"><span class="footer-contact-icon" aria-hidden="true">☎</span> Nairobi rentals: +254 180 711 727</a></li>
+                            <li><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span> Nakuru, Kenya</li>
+                        </ul>
+                    </div>
+                    <div class="footer-social-block">
+                        <div class="footer-social">
+                            <a href="https://x.com/ardenacarrental" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="https://www.linkedin.com/company/ardena-group/" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                            <a href="https://www.instagram.com/ardena_carrental" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                            <a href="https://vm.tiktok.com/ZS9RaPxsdJxNK-LfM8K/" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.67 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+                            <a href="https://wa.me/254707856829" class="footer-social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.04 0C5.5 0 .17 5.32.17 11.86c0 2.09.55 4.14 1.6 5.95L0 24l6.35-1.66a11.84 11.84 0 0 0 5.67 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.16-3.38-8.44zm-8.49 18.3h-.01a9.9 9.9 0 0 1-5.05-1.39l-.36-.22-3.77.99 1.01-3.67-.23-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.11 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.74-1.64-2.03-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.66-.51h-.56c-.2 0-.52.07-.79.38-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.2 3.06c.15.2 2.08 3.18 5.04 4.46.71.3 1.27.49 1.7.62.71.22 1.35.19 1.86.11.57-.09 1.77-.72 2.02-1.41.25-.7.25-1.3.18-1.42-.08-.12-.27-.2-.57-.35z"/></svg></a>
+                        </div>
+                        <div class="footer-store-badges">
+                            <a href="https://apps.apple.com/app/ardena/id6772513965" class="footer-store-badge footer-store-badge--appstore" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
+                                <img src="/assets/appstore.png" alt="" class="footer-store-badge-img" width="135" height="40" decoding="async">
+                            </a>
+                            <a href="https://play.google.com/store/apps/dev?id=6656048407762494190" class="footer-store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+                                <img src="/assets/play.png" alt="" class="footer-store-badge-img" width="135" height="40" decoding="async">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-bottom">
+                    <p class="footer-copyright">&copy; 2026 Ardena Platforms Africa Ltd. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="/terms">Terms & conditions</a>
+                        <a href="/privacy">Privacy policy</a>
+                        <a href="/legal">Legal</a>
+                        <a href="/insurance">Insurance & protection</a>
+                        <a href="/delete-account">Delete account & data</a>
+                    </div>
+                </div>
+        </div>
+    </footer>
+
+    <a
+      href="https://linktr.ee/ardenaPlatforms"
+      class="linktree-float"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Ardena platforms on Linktree"
+    >
+      <img
+        src="/assets/linktreelogo.png"
+        alt=""
+        class="linktree-float-icon"
+        width="24"
+        height="24"
+        decoding="async"
+        fetchpriority="low"
+      />
+      <span class="linktree-float-text">Linktree</span>
+    </a>
+
+    <!-- Vercel Speed Insights: events flush when you switch tab or leave the page (not only on load) -->
+    <script>
+      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js" data-sdkn="@vercel/speed-insights" data-sdkv="2.0.0"></script>
+    <script src="/script.js?v=26"></script>
+    <script src="/carculator.js?v=1"></script>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6270f0c14ab4ec4b223c4e01ee85657"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

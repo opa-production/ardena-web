@@ -143,3 +143,5 @@
 .airport-faq details[open] summary::after { transform: rotate(45deg); }
 
 .airport-faq .refer-stack-body { margin-top: 1rem; max-width: 44rem; }
+
+.airport-art { mix-blend-mode: multiply; }
