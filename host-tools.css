@@ -287,3 +287,7 @@
 /* The renders have an off-white studio floor: multiply lets it melt into the page */
 .ht-art,
 .ht-card-img { mix-blend-mode: multiply; }
+
+/* the tracker form already draws its own box: no second one, and no blue labels */
+.ht-form-card { padding: 0; border: 0; background: transparent; }
+.ht-form .tracker-form-legend { color: #6a6a70; }

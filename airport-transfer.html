@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=62">
-    <link rel="stylesheet" href="/airport.css?v=4">
+    <link rel="stylesheet" href="/airport.css?v=7">
     <link rel="canonical" href="https://ardena.co.ke/airport-transfer">
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -47,7 +47,7 @@
           { "@type": "Question", "name": "Can someone else drive my car on airport jobs?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. For now you drive your own car. Inviting a driver you work with is coming soon." } },
           { "@type": "Question", "name": "What happens if my insurance or permit expires?", "acceptedAnswer": { "@type": "Answer", "text": "The car stops getting airport jobs from the expiry date until you upload the current paper. We remind you before it runs out so it never catches you out." } },
           { "@type": "Question", "name": "What sends a car back to review?", "acceptedAnswer": { "@type": "Answer", "text": "Changing the airports you serve, how far you will drive or the classes you offer. Ardena checks the change before new jobs come in." } },
-          { "@type": "Question", "name": "How do I apply?", "acceptedAnswer": { "@type": "Answer", "text": "In the ardena app. Add your car and choose Airport transfers, or open a car you have already listed and turn airport transfers on. The app then walks you through your documents." } }
+          { "@type": "Question", "name": "How do I apply?", "acceptedAnswer": { "@type": "Answer", "text": "Send the short application on this page, no account needed. If it looks right, we invite you to finish in the ardena app, where you add your car, verify your identity and send your documents. Already an ardena host? You can also open a car in the app and turn airport transfers on." } }
         ]
       },
       {
@@ -148,7 +148,7 @@
                     <h1 class="host-page-title">Airport transfers,<br>driven by hosts.</h1>
                     <p class="host-page-subtitle">Fixed prices, live flight tracking and a driver waiting at arrivals. Airport transfers are now launching on ardena, and we are approving the first airport hosts.</p>
                     <div class="host-page-hero-actions">
-                        <a href="#apply" class="host-page-cta"><span>Apply to drive</span></a>
+                        <a href="#apply-form" class="host-page-cta"><span>Apply to drive</span></a>
                         <a href="#classes" class="host-page-cta host-page-cta--ghost"><span>See the classes</span></a>
                     </div>
                 </div>
@@ -181,28 +181,28 @@
                     <div class="host-steps-intro">
                         <p class="host-steps-label">Apply</p>
                         <h2 class="host-steps-heading">How to become an airport host</h2>
-                        <p class="host-steps-tagline">Everything happens in the ardena app, on Android and iPhone. Airport hosts are approved separately from rental hosts and from chauffeurs, so your documents are checked for this job in particular.</p>
+                        <p class="host-steps-tagline">Start with a short application on this page, no account needed. If it looks right, we invite you to finish in the ardena app, where you verify your identity and send your documents. Airport hosts are approved separately from rental hosts and from chauffeurs.</p>
                     </div>
                     <div class="host-steps-list">
                         <div class="host-step-item">
                             <span class="host-step-marker">01</span>
                             <div class="host-step-content">
-                                <h3>Get the app and sign in</h3>
-                                <p>Download the ardena app from Google Play or the App Store, or update it if you already use it. Create your account and verify your identity if you have not already.</p>
+                                <h3>Send your application</h3>
+                                <p>Fill in the short form on this page with you, your car and the airports you want to serve. You do not need an account to apply.</p>
                             </div>
                         </div>
                         <div class="host-step-item">
                             <span class="host-step-marker">02</span>
                             <div class="host-step-content">
-                                <h3>Add your car and choose airport transfers</h3>
-                                <p>List your car, or open one you have already listed. Under what the car is for, pick Airport transfers. You can run a car on rentals, airport transfers or both.</p>
+                                <h3>We review it</h3>
+                                <p>We check your car fits an airport class and may call or message you on WhatsApp. If it looks right, we invite you to continue. We tell you either way.</p>
                             </div>
                         </div>
                         <div class="host-step-item">
                             <span class="host-step-marker">03</span>
                             <div class="host-step-content">
-                                <h3>Set it up</h3>
-                                <p>Choose the airports you will serve, how far you will drive from the airport (up to 25, 50 or 100 km one way), that you drive the car yourself, and which classes you offer. We suggest the classes your car fits.</p>
+                                <h3>Get the app and add your car</h3>
+                                <p>Download the ardena app, create your account and verify your identity. Add your car, choose Airport transfers, then set the airports, how far you will drive (up to 25, 50 or 100 km one way) and your classes.</p>
                             </div>
                         </div>
                         <div class="host-step-item">
@@ -291,12 +291,169 @@
             </div>
         </section>
 
+        <section class="airport-form" id="apply-form" aria-labelledby="airport-form-title">
+            <div class="container">
+                <h2 id="airport-form-title" class="refer-block-title airport-form-title">Apply to be an airport host</h2>
+                <p class="refer-block-intro airport-form-lead">Tell us about you and your car. No account needed. If it looks right, we invite you to finish in the ardena app, where you verify your identity and send your documents.</p>
+                <div class="airport-form-card">
+                    <form id="ht-request-form" class="tracker-form" action="https://formspree.io/f/xppqpoob" method="POST" data-event="airport_application_submit" novalidate>
+                        <input type="hidden" name="_subject" value="Airport transfer application">
+                        <input type="hidden" name="request_type" value="Airport transfer application">
+                        <input type="text" name="_gotcha" class="tracker-form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <fieldset class="tracker-form-group">
+                            <legend class="tracker-form-legend">About you</legend>
+                            <div class="tracker-form-grid">
+                                <div class="tracker-field">
+                                    <label for="ap-name">Full name</label>
+                                    <input type="text" id="ap-name" name="full_name" required autocomplete="name">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-phone">Phone number</label>
+                                    <input type="tel" id="ap-phone" name="phone" required placeholder="07XX XXX XXX" autocomplete="tel" inputmode="tel">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-email">Email</label>
+                                    <input type="email" id="ap-email" name="email" required autocomplete="email">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-town">Town you are based in</label>
+                                    <select id="ap-town" name="town" required>
+                                        <option value="" selected disabled>Choose a town</option>
+                                        <option>Nairobi</option>
+                                        <option>Mombasa</option>
+                                        <option>Kisumu</option>
+                                        <option>Nakuru</option>
+                                        <option>Eldoret</option>
+                                        <option>Meru</option>
+                                        <option>Embu</option>
+                                        <option>Nyeri</option>
+                                        <option>Machakos</option>
+                                        <option>Ruiru</option>
+                                        <option>Kisii</option>
+                                        <option>Other town</option>
+                                    </select>
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-years">How long have you been driving?</label>
+                                    <select id="ap-years" name="years_driving" required>
+                                        <option value="" selected disabled>Choose one</option>
+                                        <option>Less than 2 years</option>
+                                        <option>2 to 5 years</option>
+                                        <option>5 to 10 years</option>
+                                        <option>More than 10 years</option>
+                                    </select>
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-permit">PSV badge or NTSA permit to carry passengers</label>
+                                    <select id="ap-permit" name="psv_or_permit" required>
+                                        <option value="" selected disabled>Choose one</option>
+                                        <option>Yes, I have one</option>
+                                        <option>No, not yet</option>
+                                        <option>I am not sure</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="tracker-form-group">
+                            <legend class="tracker-form-legend">Your car</legend>
+                            <div class="tracker-form-grid tracker-form-grid--3">
+                                <div class="tracker-field">
+                                    <label for="ap-make">Make</label>
+                                    <input type="text" id="ap-make" name="vehicle_make" required placeholder="e.g. Toyota">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-model">Model</label>
+                                    <input type="text" id="ap-model" name="vehicle_model" required placeholder="e.g. Axio">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-year">Year</label>
+                                    <input type="number" id="ap-year" name="vehicle_year" required min="1990" max="2027" inputmode="numeric" placeholder="e.g. 2017">
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-seats">Seats</label>
+                                    <input type="number" id="ap-seats" name="vehicle_seats" required min="2" max="20" inputmode="numeric" placeholder="e.g. 5">
+                                </div>
+                                <div class="tracker-field tracker-field--span2">
+                                    <label for="ap-owner">Who owns the car?</label>
+                                    <select id="ap-owner" name="ownership" required>
+                                        <option value="" selected disabled>Choose one</option>
+                                        <option>I own it</option>
+                                        <option>Someone else owns it and has given me permission</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="tracker-hint airport-fit" id="ap-fit" aria-live="polite">Enter the seats and year to see which classes your car may fit.</p>
+                        </fieldset>
+
+                        <fieldset class="tracker-form-group">
+                            <legend class="tracker-form-legend">Where you would drive</legend>
+                            <div class="tracker-field">
+                                <span class="tracker-label" id="ap-airports-label">Which airports? Pick all that suit you</span>
+                                <div class="tracker-chips" role="group" aria-labelledby="ap-airports-label">
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="NBO JKIA, Nairobi"><span>JKIA, Nairobi</span></label>
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="WIL Wilson, Nairobi"><span>Wilson, Nairobi</span></label>
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="MBA Moi, Mombasa"><span>Moi, Mombasa</span></label>
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="KIS Kisumu"><span>Kisumu</span></label>
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="EDL Eldoret"><span>Eldoret</span></label>
+                                    <label class="tracker-chip"><input type="checkbox" name="airports" value="MYD Malindi"><span>Malindi</span></label>
+                                </div>
+                            </div>
+                            <div class="tracker-form-grid airport-form-grid-spaced">
+                                <div class="tracker-field">
+                                    <label for="ap-reach">How far will you drive from the airport?</label>
+                                    <select id="ap-reach" name="reach" required>
+                                        <option value="" selected disabled>Choose one</option>
+                                        <option>Up to 25 km, within the city</option>
+                                        <option>Up to 50 km, the city and nearby towns</option>
+                                        <option>Up to 100 km, longer trips out of town</option>
+                                    </select>
+                                </div>
+                                <div class="tracker-field">
+                                    <label for="ap-host">Are you already an ardena host?</label>
+                                    <select id="ap-host" name="already_host" required>
+                                        <option value="" selected disabled>Choose one</option>
+                                        <option>Yes, my car is listed</option>
+                                        <option>I have an account but no car listed</option>
+                                        <option>No, I am new to ardena</option>
+                                    </select>
+                                </div>
+                                <div class="tracker-field tracker-field--full">
+                                    <label for="ap-notes">Anything else? <span class="tracker-optional">Optional</span></label>
+                                    <textarea id="ap-notes" name="notes" rows="3" placeholder="e.g. best time to call, more than one car, languages you speak"></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <label class="tracker-consent">
+                            <input type="checkbox" name="consent" value="Agreed to be contacted" required>
+                            <span>I agree that ardena may contact me about this application. I understand I will need to verify my identity and send my documents in the ardena app before I can take jobs. See our <a href="/privacy">Privacy policy</a>.</span>
+                        </label>
+
+                        <p class="tracker-form-status" id="ht-form-status" role="alert" hidden></p>
+
+                        <div class="tracker-form-actions">
+                            <button type="submit" class="drive-cta-dark tracker-submit">Send application</button>
+                            <p class="tracker-form-alt">Prefer to chat? <a href="https://wa.me/254707856829?text=Hi%20ardena%2C%20I%27d%20like%20to%20apply%20as%20an%20airport%20transfer%20host." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
+                        </div>
+                    </form>
+
+                    <div class="tracker-form-done" id="ht-form-done" hidden tabindex="-1">
+                        <span class="tracker-form-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+                        <h3 class="tracker-form-done-title">Application received</h3>
+                        <p class="tracker-form-done-text">Thank you. We will review your car and get in touch, usually within a few working days. If it looks right, we will invite you to download the ardena app and finish your approval there.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="airport-cta" aria-labelledby="airport-cta-title">
             <div class="container">
                 <div class="refer-block airport-cta-inner">
                     <div>
                         <h2 id="airport-cta-title" class="refer-block-title">Ready for your first transfer?</h2>
-                        <p class="refer-block-intro">Download the ardena app, add your car and choose Airport transfers. Already hosting? Open the car in the app and turn airport transfers on.</p>
+                        <p class="refer-block-intro">Once we have invited you, download the ardena app, add your car and choose Airport transfers. Already hosting? Open the car in the app and turn airport transfers on.</p>
                     </div>
                     <div class="host-page-hero-actions">
                         <a href="https://play.google.com/store/apps/details?id=com.ardena.client" class="host-store-badge" target="_blank" rel="noopener noreferrer" aria-label="Get ardena on Google Play">
@@ -346,7 +503,7 @@
                         </details>
                         <details class="refer-stack-item">
                             <summary class="refer-stack-key"><h3>How do I apply?</h3></summary>
-                            <div class="refer-stack-body"><p>In the ardena app. Add your car and choose Airport transfers, or open a car you have already listed and turn airport transfers on. The app then walks you through your documents.</p></div>
+                            <div class="refer-stack-body"><p>Send the short application on this page, no account needed. If it looks right, we invite you to finish in the ardena app, where you add your car, verify your identity and send your documents. Already an ardena host? You can also open a car in the app and turn airport transfers on.</p></div>
                         </details>
                     </div>
                 </div>
@@ -465,7 +622,83 @@
 
     <!-- Vercel Speed Insights: events flush when you switch tab or leave the page (not only on load) -->
     <script>
+      (function () {
+        var form = document.getElementById('ht-request-form');
+        if (!form) return;
+        var status = document.getElementById('ht-form-status');
+        // At least one airport. Registered before the sending script so it can stop the send.
+        form.addEventListener('submit', function (e) {
+          if (!form.querySelector('input[name="airports"]:checked')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            status.textContent = 'Please pick at least one airport.';
+            status.hidden = false;
+            form.querySelector('input[name="airports"]').focus();
+          }
+        });
+        // Which classes the car may fit, using the same rules the ardena app uses.
+        var fit = document.getElementById('ap-fit');
+        var ids = ['ap-make', 'ap-model', 'ap-year', 'ap-seats'];
+        var LUXURY = /mercedes|benz|bmw|audi|lexus|range rover|land rover|porsche|jaguar|volvo|infiniti|genesis|tesla/i;
+        var PEOPLE = /alphard|noah|voxy|serena|sienna|odyssey|vellfire/i;
+        function update() {
+          var seats = Number(document.getElementById('ap-seats').value) || 0;
+          var year = Number(document.getElementById('ap-year').value) || 0;
+          if (!seats || !year) { fit.textContent = 'Enter the seats and year to see which classes your car may fit.'; return; }
+          var age = new Date().getFullYear() - year;
+          var label = document.getElementById('ap-make').value + ' ' + document.getElementById('ap-model').value;
+          var out = [];
+          if (seats >= 8) out.push('Group');
+          if (seats >= 6 && seats <= 8 && PEOPLE.test(label)) out.push('Space');
+          if (seats >= 4 && seats <= 7) {
+            if (LUXURY.test(label) && age <= 8) out.push('Executive');
+            if (age <= 10) out.push('Comfort');
+            if (age <= 15) out.push('Essential');
+          }
+          fit.textContent = out.length
+            ? 'This car may fit: ' + out.join(', ') + '. We confirm the class from your photos.'
+            : 'This car does not fit an airport class yet. Airport cars need at least 4 seats and to be 15 years old or newer. You can still apply and we will take a look.';
+        }
+        ids.forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+      })();
+    </script>
+    <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+      (function () {
+        var form = document.getElementById('ht-request-form');
+        if (!form) return;
+        var status = document.getElementById('ht-form-status');
+        var done = document.getElementById('ht-form-done');
+        var button = form.querySelector('.tracker-submit');
+        var label = button.textContent;
+        function showError(text) { status.textContent = text; status.hidden = false; }
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.hidden = true;
+          if (!form.checkValidity()) {
+            var firstInvalid = form.querySelector(':invalid');
+            showError('Please fill in the highlighted details before sending.');
+            form.classList.add('was-validated');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+          button.disabled = true;
+          button.textContent = 'Sending...';
+          fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+            .then(function (res) {
+              if (!res.ok) throw new Error('Request failed');
+              form.hidden = true;
+              done.hidden = false;
+              done.focus();
+              try { window.va('event', { name: form.getAttribute('data-event') }); } catch (err) {}
+            })
+            .catch(function () {
+              showError('Sorry, your request did not go through. Please try again, or message us on WhatsApp.');
+              button.disabled = false;
+              button.textContent = label;
+            });
+        });
+      })();
     </script>
     <script defer src="/_vercel/speed-insights/script.js" data-sdkn="@vercel/speed-insights" data-sdkv="2.0.0"></script>
     <script src="/script.js?v=25"></script>

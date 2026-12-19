@@ -145,3 +145,35 @@
 .airport-faq .refer-stack-body { margin-top: 1rem; max-width: 44rem; }
 
 .airport-art { mix-blend-mode: multiply; }
+
+/* --- application form ------------------------------------------------------------------- */
+
+.airport-form { padding: 3rem 0 5rem; background: #f5f5f7; }
+@media (min-width: 900px) { .airport-form { padding: 6rem 0 8rem; } }
+
+.airport-form-title,
+.airport-form-lead { text-align: center; }
+.airport-form-lead { margin-left: auto; margin-right: auto; }
+
+.airport-form-card {
+  max-width: 52rem;
+  margin: 2.5rem auto 0;
+  padding: 1.75rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid var(--a-line);
+  border-radius: 0;
+}
+
+@media (min-width: 700px) { .airport-form-card { padding: 2.5rem; } }
+
+.airport-form-grid-spaced { margin-top: 1.5rem; }
+.tracker-field--span2 { grid-column: span 1; }
+@media (min-width: 700px) { .tracker-field--span2 { grid-column: span 2; } }
+.airport-fit { margin-top: 1rem; }
+.airport-form .tracker-field input,
+.airport-form .tracker-field select,
+.airport-form .tracker-field textarea { border-radius: 0; }
+
+/* the tracker form already draws its own box: no second one, and no blue labels */
+.airport-form-card { padding: 0; border: 0; background: transparent; }
+.airport-form .tracker-form-legend { color: #6a6a70; }

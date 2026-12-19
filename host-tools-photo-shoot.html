@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=63">
-    <link rel="stylesheet" href="/host-tools.css?v=4">
+    <link rel="stylesheet" href="/host-tools.css?v=5">
     <link rel="canonical" href="https://ardena.co.ke/host-tools/photo-shoot">
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -445,6 +445,47 @@
     </a>
 
     <!-- Vercel Speed Insights: events flush when you switch tab or leave the page (not only on load) -->
+    <script>
+      (function () {
+        var form = document.getElementById('ht-request-form');
+        if (!form) return;
+        var status = document.getElementById('ht-form-status');
+        // At least one airport. Registered before the sending script so it can stop the send.
+        form.addEventListener('submit', function (e) {
+          if (!form.querySelector('input[name="airports"]:checked')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            status.textContent = 'Please pick at least one airport.';
+            status.hidden = false;
+            form.querySelector('input[name="airports"]').focus();
+          }
+        });
+        // Which classes the car may fit, using the same rules the ardena app uses.
+        var fit = document.getElementById('ap-fit');
+        var ids = ['ap-make', 'ap-model', 'ap-year', 'ap-seats'];
+        var LUXURY = /mercedes|benz|bmw|audi|lexus|range rover|land rover|porsche|jaguar|volvo|infiniti|genesis|tesla/i;
+        var PEOPLE = /alphard|noah|voxy|serena|sienna|odyssey|vellfire/i;
+        function update() {
+          var seats = Number(document.getElementById('ap-seats').value) || 0;
+          var year = Number(document.getElementById('ap-year').value) || 0;
+          if (!seats || !year) { fit.textContent = 'Enter the seats and year to see which classes your car may fit.'; return; }
+          var age = new Date().getFullYear() - year;
+          var label = document.getElementById('ap-make').value + ' ' + document.getElementById('ap-model').value;
+          var out = [];
+          if (seats >= 8) out.push('Group');
+          if (seats >= 6 && seats <= 8 && PEOPLE.test(label)) out.push('Space');
+          if (seats >= 4 && seats <= 7) {
+            if (LUXURY.test(label) && age <= 8) out.push('Executive');
+            if (age <= 10) out.push('Comfort');
+            if (age <= 15) out.push('Essential');
+          }
+          fit.textContent = out.length
+            ? 'This car may fit: ' + out.join(', ') + '. We confirm the class from your photos.'
+            : 'This car does not fit an airport class yet. Airport cars need at least 4 seats and to be 15 years old or newer. You can still apply and we will take a look.';
+        }
+        ids.forEach(function (id) { document.getElementById(id).addEventListener('input', update); });
+      })();
+    </script>
     <script>
       window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
       (function () {
